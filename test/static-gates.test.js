@@ -95,7 +95,8 @@ test("release notes describe the free-launch, operator-read order path", () => {
   assert.match(readme, /private Operations console is not a customer-facing status portal/i);
   assert.match(readme, /operator reads every request before any generation/i);
   assert.match(readme, /free during the launch/i);
-  assert.match(readme, /€39/);
+  assert.match(readme, /€10/);
+  assert.doesNotMatch(readme, /€39|39 €/);
 });
 
 test("delivery, announcements and interest routes proxy to the exact Railway origin on the same domain", () => {

@@ -37,13 +37,14 @@ test("public landing has one real intake path and a listenable real example", ()
   assert.doesNotMatch(html, /href="\/demo/);
 });
 
-test("launch offer: 39 € only struck through, offered to the first 50 families, no payment step", () => {
-  const unstruck = html.replace(/<s>39&nbsp;€<\/s>/g, "");
-  assert.doesNotMatch(unstruck, /39(&nbsp;| )?€/);
-  assert.match(html, /<s>39&nbsp;€<\/s> <strong>Offert aux 50 premières familles<\/strong>/);
-  assert.match(html, /<strong><s>39&nbsp;€<\/s> Offerte<\/strong>/);
+test("launch offer: offered to the first 50 families, then 10 €, no 39 € and no payment step", () => {
+  assert.doesNotMatch(html, /39(&nbsp;| )?€|<s>/);
+  assert.match(html, /<strong>Offert aux 50 premières familles, puis 10&nbsp;€<\/strong>/);
+  assert.match(html, /<strong>Offerte<\/strong>/);
+  assert.match(html, /Offert aux 50 premières familles, puis 10&nbsp;€\. En échange, dites-nous ce qui vous a manqué\./);
   assert.equal(html.match(/En échange, dites-nous ce qui vous a manqué\./g).length, 2);
-  assert.match(html, /En français ou en arabe, offerte pendant le lancement\./);
+  assert.match(html, /En français ou en arabe, offerte aux 50 premières familles, puis 10 €\./);
+  assert.match(html, /Ensuite, l’annonce coûtera 10&nbsp;€, payés une fois\./);
   const steps = [...html.matchAll(/<h3>([^<]+)<\/h3>/g)].map(([, title]) => title);
   assert.deepEqual(steps, [
     "Vous décrivez",
