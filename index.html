@@ -7,7 +7,7 @@
     <title>Bébé Bonjour — Son prénom, révélé à la fin</title>
     <meta
       name="description"
-      content="Une annonce de naissance lue à voix haute, phrase après phrase, qui révèle son prénom à la fin. En français ou en arabe, 39 € en une fois."
+      content="Une annonce de naissance lue à voix haute, phrase après phrase, qui révèle son prénom à la fin. En français ou en arabe, offerte pendant le lancement."
     />
     <meta name="theme-color" content="#f5f0e6" />
     <script type="module" src="/src/main.js"></script>
@@ -37,7 +37,10 @@
           <div class="actions">
             <a class="button" href="/delivery">Commander mon annonce</a>
           </div>
-          <p class="conditions">39&nbsp;€ en une fois · Français ou arabe · Voix incluse</p>
+          <p class="conditions">
+            <s>39&nbsp;€</s> <strong>Offert aux 50 premières familles</strong> · Français ou arabe · Voix incluse
+            <span>En échange, dites-nous ce qui vous a manqué.</span>
+          </p>
           <div class="player-card">
             <div class="chapter-bars" aria-hidden="true">
               <span><span data-chapter-bar></span></span>
@@ -90,8 +93,11 @@
         <div class="offer-card">
           <div class="price-line">
             <span>L’annonce</span>
-            <strong>39&nbsp;€</strong>
+            <strong><s>39&nbsp;€</s> Offerte</strong>
           </div>
+          <p class="offer-free">
+            Offert aux 50 premières familles. En échange, dites-nous ce qui vous a manqué.
+          </p>
           <ul>
             <li>Une page à son prénom, faite pour le téléphone</li>
             <li>Un texte écrit pour votre bébé, en français ou en arabe</li>
@@ -100,7 +106,7 @@
             <li>Un lien à partager, en ligne pendant 12&nbsp;mois</li>
           </ul>
           <a class="button button-wide" href="/delivery">Commander mon annonce</a>
-          <p class="offer-note">Paiement unique, sans abonnement ni renouvellement automatique.</p>
+          <p class="offer-note">Aucun paiement ni carte bancaire demandé.</p>
         </div>
       </section>
 
@@ -122,18 +128,17 @@
             <div>
               <h3>Nous lisons votre demande</h3>
               <p>
-                Une personne de l’équipe la lit avant toute création. Si nous ne pouvons pas
-                la réaliser, vous ne payez rien.
+                Une personne de l’équipe la lit avant toute création.
               </p>
             </div>
           </li>
           <li>
             <span>03</span>
             <div>
-              <h3>Vous payez 39&nbsp;€</h3>
+              <h3>Nous créons votre annonce</h3>
               <p>
-                Vous recevez le lien de paiement par courriel. La création commence dès que
-                le paiement est reçu.
+                Le texte, la voix et la page à son prénom. Pendant le lancement, elle vous est
+                offerte.
               </p>
             </div>
           </li>
@@ -143,7 +148,8 @@
               <h3>Votre annonce arrive</h3>
               <p>
                 Elle arrive par courriel, avec son lien. Vous demandez une correction ou vous
-                la partagez telle quelle.
+                la partagez telle quelle. Répondez à ce courriel pour nous dire ce qui vous a
+                manqué.
               </p>
             </div>
           </li>
@@ -171,10 +177,10 @@
             </p>
           </details>
           <details>
-            <summary>Quand dois-je payer&nbsp;?</summary>
+            <summary>C’est vraiment offert&nbsp;?</summary>
             <p>
-              Après notre lecture de votre demande, avec le lien reçu par courriel. Rien n’est
-              demandé ni prélevé quand vous envoyez le formulaire.
+              Oui, pour les 50 premières familles&nbsp;: ni paiement ni carte bancaire. En
+              échange, dites-nous ce qui vous a manqué en répondant au courriel de livraison.
             </p>
           </details>
           <details>
@@ -215,7 +221,7 @@
 
       <section class="closing" aria-labelledby="closing-title">
         <h2 id="closing-title">Annoncez son arrivée avec sa propre page.</h2>
-        <a class="button" href="/delivery">Commander mon annonce · 39&nbsp;€</a>
+        <a class="button" href="/delivery">Recevoir mon annonce offerte</a>
       </section>
     </main>
 

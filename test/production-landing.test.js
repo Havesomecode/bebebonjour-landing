@@ -37,18 +37,22 @@ test("public landing has one real intake path and a listenable real example", ()
   assert.doesNotMatch(html, /href="\/demo/);
 });
 
-test("price and the paid order flow are stated without an offer password", () => {
-  assert.match(html, /39&nbsp;€ en une fois/);
+test("launch offer: 39 € only struck through, offered to the first 50 families, no payment step", () => {
+  const unstruck = html.replace(/<s>39&nbsp;€<\/s>/g, "");
+  assert.doesNotMatch(unstruck, /39(&nbsp;| )?€/);
+  assert.match(html, /<s>39&nbsp;€<\/s> <strong>Offert aux 50 premières familles<\/strong>/);
+  assert.match(html, /<strong><s>39&nbsp;€<\/s> Offerte<\/strong>/);
+  assert.equal(html.match(/En échange, dites-nous ce qui vous a manqué\./g).length, 2);
+  assert.match(html, /En français ou en arabe, offerte pendant le lancement\./);
   const steps = [...html.matchAll(/<h3>([^<]+)<\/h3>/g)].map(([, title]) => title);
   assert.deepEqual(steps, [
     "Vous décrivez",
     "Nous lisons votre demande",
-    "Vous payez 39&nbsp;€",
+    "Nous créons votre annonce",
     "Votre annonce arrive",
   ]);
-  assert.match(html, /La création commence dès que\s+le paiement est reçu\./);
-  assert.match(html, /Rien n’est\s+demandé ni prélevé quand vous envoyez le formulaire\./);
-  assert.doesNotMatch(publicSurface, /mot de passe|offerte|aucun paiement automatique|buy\.stripe\.com/i);
+  assert.match(html, />Recevoir mon annonce offerte<\/a>/);
+  assert.doesNotMatch(publicSurface, /payez|lien de paiement|mot de passe|buy\.stripe\.com/i);
 });
 
 test("the landing tells buyers the voice is synthetic and who can open the page", () => {

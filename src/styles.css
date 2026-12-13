@@ -287,6 +287,22 @@ h1 {
   font-size: 0.8125rem;
 }
 
+.conditions s,
+.price-line s {
+  color: var(--ink-soft);
+  text-decoration-thickness: 1px;
+}
+
+.conditions strong {
+  color: var(--forest);
+  font-weight: 600;
+}
+
+.conditions span {
+  display: block;
+  margin-top: 0.3rem;
+}
+
 .example {
   display: grid;
   justify-items: center;
@@ -428,6 +444,18 @@ h1 {
   color: var(--forest);
   font-size: 2.45rem;
   font-weight: 400;
+}
+
+.price-line strong s {
+  margin-right: 0.35em;
+  font-size: 0.6em;
+}
+
+.offer-free {
+  margin: 1.25rem 0 0;
+  color: var(--forest);
+  font-size: 0.95rem;
+  font-weight: 500;
 }
 
 .offer-card ul {

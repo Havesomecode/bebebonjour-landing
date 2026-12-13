@@ -5,17 +5,22 @@ synthetic verification clients kept outside the public entrypoint.
 
 ## Current production boundary
 
-- The landing sells one product: a €39 announcement page (text, Cedar narration,
-  two corrections, 12 months online), paid once. Order flow shown to visitors:
-  describe → we read the request → pay → the announcement arrives.
+- The landing presents one product: an announcement page (text, Cedar narration,
+  two corrections, 12 months online). Its normal price is €39, paid once; it is
+  free during the launch for the first 50 families (owner, 12/12/2026), shown as
+  ~~39 €~~ « Offert aux 50 premières familles » with « En échange, dites-nous ce
+  qui vous a manqué ». No seat counter. Order flow shown to visitors:
+  describe → we read the request → we create it (offered) → the announcement arrives.
 - All four public CTAs use `/delivery`. Vercel proxies `/delivery/*` and `/announcements/*` to the owned
   Railway intake at `https://api-production-c9013a1c.up.railway.app`, so the form, order
   links and announcements stay on `bebebonjour.com`. Those pages send their own
   Content-Security-Policy; the landing one excludes them.
-- An operator reads every request before any generation; the customer pays €39
-  through the Stripe Checkout link emailed after that, and generation starts only
-  after verified payment. The order form, payment and emails live in the app
-  repository (`bebebonjour-app`), not in this landing.
+- An operator reads every request before any generation. While the app runs with
+  `BEBEBONJOUR_PAID_ROUTE_A_ENABLED=false`, `/delivery` serves the free form and the
+  final email asks what was missing; turning it back on restores the €39 Stripe
+  Checkout path, and this page's price copy must then change with it. The order
+  form, payment and emails live in the app repository (`bebebonjour-app`), not in
+  this landing.
 - `/exemple/amal/` is the public example: a static copy of the real Amal
   announcement produced by the generator (Codex text, Cedar voice), with
   `noindex`. It carries no Convex URL or capability token.

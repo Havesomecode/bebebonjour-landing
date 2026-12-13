@@ -89,11 +89,12 @@ test("internal operating notes keep the hosted boundary explicit", () => {
   assert.match(readme, /Content-Security-Policy/);
 });
 
-test("release notes describe the paid, operator-read order path", () => {
+test("release notes describe the free-launch, operator-read order path", () => {
   assert.match(readme, /All four public CTAs use `\/delivery`/i);
   assert.match(readme, /https:\/\/api-production-c9013a1c\.up\.railway\.app/);
   assert.match(readme, /private Operations console is not a customer-facing status portal/i);
   assert.match(readme, /operator reads every request before any generation/i);
+  assert.match(readme, /free during the launch/i);
   assert.match(readme, /€39/);
 });
 
