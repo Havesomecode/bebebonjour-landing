@@ -89,15 +89,17 @@ test("self-hosted fonts are valid WOFF2 files", async () => {
 
 test("Amal player shows the lines of the example page", async () => {
   const example = await readFile(new URL("../public/exemple/amal/index.html", import.meta.url), "utf8");
-  for (const phrase of ["Il neigeait sur Lyon.", "Puisses-tu longtemps entendre la même comptine que Sami, cinq ans, te chante le soir.", "Mamie Fatima avait terminé ton bonnet jaune la veille de ta naissance."]) {
+  for (const phrase of ["Son prénom veut dire l'espérance et l'élan du cœur.", "Rapporté par at-Tirmidhî (2060) et Abû Dâwûd (4737), authentique", "Qu'Allah la bénisse et la garde."]) {
     assert.ok(main.includes(phrase));
-    assert.ok(example.includes(phrase));
+    assert.ok(example.includes(phrase.replaceAll("'", "&#39;")));
   }
-  assert.doesNotMatch(main, /tendresse|petite lumière/);
+  assert.doesNotMatch(main, /tendresse|petite lumière|comptine|bonnet/);
+  assert.match(example, /Sourate Az-Zumar, 39:53/);
+  assert.match(example, /Récitation : Aaqib Azeez/);
   const pageStarts = [...example.matchAll(/data-start="([\d.]+)"/g)].map((m) => Number(m[1]));
   const playerStarts = [...main.matchAll(/\[([\d.]+), "/g)].map((m) => Number(m[1]));
   assert.deepEqual(playerStarts, pageStarts.slice(0, playerStarts.length));
-  assert.equal(playerStarts.length, 9);
+  assert.equal(playerStarts.length, 11);
   assert.match(main, /textContent/);
   assert.match(main, /currentTime/);
   assert.match(main, /duration/);
@@ -117,7 +119,7 @@ test("player follows the narration line by line and resets after playback", asyn
     addEventListener: (event, callback) => { handlers[`button:${event}`] = callback; },
   };
   const audio = {
-    duration: 28, currentTime: 0, paused: true,
+    duration: 95, currentTime: 0, paused: true,
     addEventListener: (event, callback) => { handlers[event] = callback; },
     play: async () => { audio.paused = false; handlers.play(); },
     pause: () => { audio.paused = true; handlers.pause(); },
@@ -131,23 +133,23 @@ test("player follows the narration line by line and resets after playback", asyn
   await handlers["button:click"]();
   assert.equal(label.textContent, "Pause");
   assert.equal(listen.pressed, "true");
-  audio.currentTime = 3;
+  audio.currentTime = 30;
   handlers.timeupdate();
-  assert.equal(chapter.textContent, "La bonne nouvelle");
-  assert.equal(number.textContent, "1 / 5");
-  assert.equal(phrase.textContent, "Il neigeait sur Lyon.");
-  audio.currentTime = 21;
+  assert.equal(chapter.textContent, "Dans le Coran");
+  assert.equal(number.textContent, "3 / 5");
+  assert.match(phrase.textContent, /Sourate Az-Zumar, 39:53/);
+  audio.currentTime = 67;
   handlers.timeupdate();
   assert.equal(number.textContent, "4 / 5");
   assert.equal(phrase.textContent, "Amal");
   assert.deepEqual(bars.slice(0, 3).map((bar) => bar.style.width), ["100%", "100%", "100%"]);
   assert.equal(bars[4].style.width, "0%");
-  audio.currentTime = 27;
+  audio.currentTime = 93;
   handlers.timeupdate();
-  assert.equal(phrase.textContent, "Mamie Fatima avait terminé ton bonnet jaune la veille de ta naissance.");
+  assert.equal(phrase.textContent, "Qu'Allah la bénisse et la garde.");
   handlers.ended();
   assert.equal(number.textContent, "1 / 5");
-  assert.equal(phrase.textContent, "Tu es née le jeudi douze février, à l’aube.");
+  assert.equal(phrase.textContent, "Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux.");
   assert.equal(label.textContent, "Écouter l’annonce d’Amal");
   assert.deepEqual(bars.map((bar) => bar.style.width), ["0%", "0%", "0%", "0%", "0%"]);
 });
