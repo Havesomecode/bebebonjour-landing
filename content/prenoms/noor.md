@@ -11,7 +11,7 @@ meta_description: Noor ou Nour (نور) signifie « la lumière et l'éclat ». 
 
 ## Sens et origine
 
-Le prénom est d'origine arabe. Son sens, « la lumière et l'éclat », vient de la fiche *Nur* de Behind the Name. En France, Noor est le 16e prénom de fille le plus donné en 2025 (fichier des prénoms de l'INSEE).
+Le prénom est d'origine arabe. Son sens, « la lumière et l'éclat », vient de la fiche *Nur* de Behind the Name. En France, la graphie Nour est la plus donnée : 16e prénom de fille en 2025, avec 1 750 naissances, contre 305 pour Noor (192e), selon le fichier des prénoms de l'INSEE.
 
 ## Les orthographes
 
