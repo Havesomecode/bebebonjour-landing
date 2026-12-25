@@ -23,8 +23,6 @@ Dites qui l'écoutait déjà avant sa naissance : un frère qui parlait au ventr
 
 En arabe, « السامع المصغي » rend le sens du prénom Simon.
 
-Le catalogue de Bébé Bonjour ne cite aucun verset du Coran pour Simon.
-
 ## Faire entendre « Simon »
 
 Et si vos proches découvraient Simon à la dernière phrase ? Bébé Bonjour part de ce que vous racontez et prépare une annonce lue à voix haute, en français ou en arabe. Offert aux 50 premières familles, puis 10 €. Vous pouvez [écouter l'exemple d'Amal](https://www.bebebonjour.com/exemple/amal/), une famille fictive, puis [commander la vôtre](/delivery). Pas encore prêts ? [laissez votre adresse](https://www.bebebonjour.com/#liste).

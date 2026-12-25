@@ -21,9 +21,7 @@ En France, 660 filles ont reçu le prénom Constance en 2025 : il occupe le 72e 
 
 Parlez de la patience qu'il a fallu : c'est le sens même du prénom.
 
-Dans un message en arabe, puis le sens : « الوفاء والثبات ».
-
-Pour Constance, aucun verset du Coran ne figure au catalogue de Bébé Bonjour.
+Dans un message en arabe, donnez le sens : « الوفاء والثبات ».
 
 ## Une annonce qui finit par Constance
 

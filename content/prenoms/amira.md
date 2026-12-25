@@ -15,7 +15,7 @@ Amir était un titre avant d'être un prénom ; il a donné « émir ». Amira e
 
 ## En France
 
-Amira a été donné à 475 filles nés en France en 2025, ce qui le place au 108e rang. Autres graphies la même année : Amirah (10, 2 389e), Emira (5, 3 572e).
+Amira a été donné à 475 filles nées en France en 2025, ce qui le place au 108e rang. Autres graphies la même année : Amirah (10, 2 389e), Emira (5, 3 572e).
 
 ## Une idée pour annoncer Amira
 

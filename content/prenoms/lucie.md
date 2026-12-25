@@ -23,8 +23,6 @@ Choisissez la photo la plus lumineuse, près d'une fenêtre.
 
 En arabe, « النور » rend le sens du prénom Lucie.
 
-Pour Lucie, aucun verset du Coran ne figure au catalogue de Bébé Bonjour.
-
 ## Une annonce qui finit par Lucie
 
 Une voix lit votre histoire, phrase après phrase, et le prénom arrive en dernier. C'est l'annonce Bébé Bonjour, en français ou en arabe. Offert aux 50 premières familles, puis 10 €. Pour vous faire une idée, [écouter l'exemple d'Amal](https://www.bebebonjour.com/exemple/amal/), une famille fictive. Ensuite, [commandez la vôtre](/delivery) ou [laissez votre adresse](https://www.bebebonjour.com/#liste).

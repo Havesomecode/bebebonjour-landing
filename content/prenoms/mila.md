@@ -15,15 +15,13 @@ Mila a d'abord été le diminutif de prénoms slaves contenant cet élément, av
 
 ## En France
 
-Mila a été donné à 815 filles nés en France en 2025, ce qui le place au 54e rang.
+Mila a été donné à 815 filles nées en France en 2025, ce qui le place au 54e rang.
 
 ## Une idée pour annoncer Mila
 
 Commencez par « Notre chère Mila » : le sens est déjà dans la formule.
 
 Pour la famille arabophone, le sens se dit « اللطيفة العزيزة ».
-
-Le catalogue de Bébé Bonjour ne cite aucun verset du Coran pour Mila.
 
 ## Faire entendre « Mila »
 

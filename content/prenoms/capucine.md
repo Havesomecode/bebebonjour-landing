@@ -15,15 +15,13 @@ La comédienne et mannequin française Capucine en avait fait son nom de scène.
 
 ## En France
 
-Capucine a été donné à 710 filles nés en France en 2025, ce qui le place au 63e rang.
+Capucine a été donné à 710 filles nées en France en 2025, ce qui le place au 63e rang.
 
 ## Une idée pour annoncer Capucine
 
 Une capucine orange sur fond blanc : la couleur suffit à illustrer le faire-part.
 
-Dans un message en arabe, puis le sens : « زهرة الحدائق البرتقالية ».
-
-Le catalogue de Bébé Bonjour ne cite aucun verset du Coran pour Capucine.
+Dans un message en arabe, donnez le sens : « زهرة الحدائق البرتقالية ».
 
 ## Faire entendre « Capucine »
 

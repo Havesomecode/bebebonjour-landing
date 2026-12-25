@@ -15,15 +15,13 @@ Anna est la forme grecque et latine de Hannah. Dans le Nouveau Testament, une pr
 
 ## En France
 
-Anna a été donné à 1 925 filles nés en France en 2025, ce qui le place au 15e rang. Autres graphies la même année : Ana (360, 149e).
+Anna a été donné à 1 925 filles nées en France en 2025, ce qui le place au 15e rang. Autres graphies la même année : Ana (360, 149e).
 
 ## Une idée pour annoncer Anna
 
 Anna se lit dans les deux sens : montrez-le, les aînés de la fratrie adoreront.
 
 Pour la famille arabophone, le sens se dit « النعمة ».
-
-Le catalogue de Bébé Bonjour ne cite aucun verset du Coran pour Anna.
 
 ## Faire entendre « Anna »
 

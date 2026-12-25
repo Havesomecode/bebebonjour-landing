@@ -15,15 +15,13 @@ Diane était la déesse romaine de la lune, de la chasse, des forêts et des nai
 
 ## En France
 
-Diane a été donné à 680 filles nés en France en 2025, ce qui le place au 69e rang. Autres graphies la même année : Diana (325, 171e).
+Diane a été donné à 680 filles nées en France en 2025, ce qui le place au 69e rang. Autres graphies la même année : Diana (325, 171e).
 
 ## Une idée pour annoncer Diane
 
 La déesse veillait sur les naissances : une jolie phrase à glisser dans le message.
 
-Dans un message en arabe, puis le sens : « الإلهية ».
-
-Le catalogue de Bébé Bonjour ne cite aucun verset du Coran pour Diane.
+Dans un message en arabe, donnez le sens : « الإلهية ».
 
 ## Faire entendre « Diane »
 

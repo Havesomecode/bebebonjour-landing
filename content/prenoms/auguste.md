@@ -21,9 +21,7 @@ En 2025, Auguste est le 63e prénom le plus donné aux garçons en France, avec 
 
 Contraste assumé : un prénom d'empereur au-dessus d'une photo de bâillement.
 
-Dans un message en arabe, puis le sens : « الجليل المهيب ».
-
-Aucun verset du Coran n'est associé à Auguste dans le catalogue de Bébé Bonjour.
+Dans un message en arabe, donnez le sens : « الجليل المهيب ».
 
 ## Son annonce à écouter
 

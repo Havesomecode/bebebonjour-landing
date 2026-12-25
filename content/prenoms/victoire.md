@@ -21,9 +21,7 @@ En France, 1 610 filles ont reçu le prénom Victoire en 2025 : il occupe le 2
 
 Après un long parcours pour devenir parents, le prénom peut tout dire : « Victoire est là ».
 
-Dans un message en arabe, puis le sens : « الظَّفَر والانتصار ».
-
-Pour Victoire, aucun verset du Coran ne figure au catalogue de Bébé Bonjour.
+Dans un message en arabe, donnez le sens : « الظَّفَر والانتصار ».
 
 ## Une annonce qui finit par Victoire
 

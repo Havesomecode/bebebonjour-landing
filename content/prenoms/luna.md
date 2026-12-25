@@ -15,15 +15,13 @@ Chez les Romains, Luna était la déesse de la lune, souvent représentée sur u
 
 ## En France
 
-Luna a été donné à 1 295 filles nés en France en 2025, ce qui le place au 33e rang.
+Luna a été donné à 1 295 filles nées en France en 2025, ce qui le place au 33e rang.
 
 ## Une idée pour annoncer Luna
 
 Une photo de la première nuit, et le prénom écrit dessous, suffit.
 
 À envoyer aux proches arabophones : Luna, « القمر ».
-
-Le catalogue de Bébé Bonjour ne cite aucun verset du Coran pour Luna.
 
 ## Faire entendre « Luna »
 

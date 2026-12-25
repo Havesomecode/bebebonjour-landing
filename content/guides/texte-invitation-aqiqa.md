@@ -52,7 +52,7 @@ Selon les pays et les familles, on parle aussi de سبوع (sbouʿ), la fête du
 
 **Que dire aux parents en arrivant ?** Les mêmes vœux qu'à la naissance : voyez comment [féliciter en arabe](https://www.bebebonjour.com/guides/feliciter-naissance-en-arabe/).
 
-**Comment présenter le prénom le jour de la fête ?** Avec son écriture arabe et son sens, comme sur les fiches de [Mohamed](https://www.bebebonjour.com/prenoms/mohamed/), [Sofia](https://www.bebebonjour.com/prenoms/sofia/) ou [Inès](https://www.bebebonjour.com/prenoms/ines/).
+**Comment présenter le prénom le jour de la fête ?** Avec son écriture arabe et son sens, comme sur les fiches de [Mohamed](https://www.bebebonjour.com/prenoms/mohamed/), [Amira](https://www.bebebonjour.com/prenoms/amira/) ou [Yasmine](https://www.bebebonjour.com/prenoms/yasmine/).
 
 ## Voir une annonce terminée
 

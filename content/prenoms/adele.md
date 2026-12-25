@@ -21,9 +21,7 @@ En France, 2 225 filles ont reçu le prénom Adèle en 2025 : il occupe le 9e 
 
 Vous avez une chanson d'Adele en tête depuis des mois ? Dites laquelle, c'est un détail que l'on retient.
 
-Dans un message en arabe, puis le sens : « النبيلة ».
-
-Pour Adèle, aucun verset du Coran ne figure au catalogue de Bébé Bonjour.
+Dans un message en arabe, donnez le sens : « النبيلة ».
 
 ## Une annonce qui finit par Adèle
 

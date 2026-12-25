@@ -15,15 +15,13 @@ Joséphine dérive de l'hébreu *Yosef*, issu du verbe « ajouter, accroître »
 
 ## En France
 
-Joséphine a été donné à 560 filles nés en France en 2025, ce qui le place au 88e rang. Autres graphies la même année : Josephine (15, 2 301e).
+Joséphine a été donné à 560 filles nées en France en 2025, ce qui le place au 88e rang. Autres graphies la même année : Josephine (15, 2 301e).
 
 ## Une idée pour annoncer Joséphine
 
 Une de plus à table, une de plus dans le cœur : la formule vient du sens.
 
 En arabe, « ستزيد » rend le sens du prénom Joséphine.
-
-Le catalogue de Bébé Bonjour ne cite aucun verset du Coran pour Joséphine.
 
 ## Faire entendre « Joséphine »
 

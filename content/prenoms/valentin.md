@@ -23,8 +23,6 @@ Attendu pour février ? Vos proches feront le rapprochement, devancez-les avec h
 
 En arabe, « القوي النشيط المعافى » rend le sens du prénom Valentin.
 
-Aucun verset du Coran n'est associé à Valentin dans le catalogue de Bébé Bonjour.
-
 ## Son annonce à écouter
 
 Vous racontez, Bébé Bonjour écrit pour votre bébé un texte en français ou en arabe, lu à voix haute, qui révèle « Valentin » à la fin. Offert aux 50 premières familles, puis 10 €. [Commander mon annonce](/delivery) ou [écouter l'exemple d'Amal](https://www.bebebonjour.com/exemple/amal/), une famille fictive. Pour les nouveautés, [laissez votre adresse](https://www.bebebonjour.com/#liste).

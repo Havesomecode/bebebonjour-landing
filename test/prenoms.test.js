@@ -32,20 +32,20 @@ test('generator discovers pages, preserves verses and removes stale pages', t =>
   cpSync('public/prenoms', join(dir, 'public/prenoms'), { recursive: true });
   const catalogPath = join(dir, 'content/prenoms/catalog-excerpt.json');
   const catalog = JSON.parse(readFileSync(catalogPath, 'utf8'));
-  catalog.gabriel = { canonical: { latin: 'Gabriel' }, aliases: { latin: ['Gabi'], arabic: [] }, gender: 'boy', general: [{ meaning: { fr: 'un <sens> "cité"' } }] };
+  catalog.zabriel = { canonical: { latin: 'Zabriel' }, aliases: { latin: ['Zabi'], arabic: [] }, gender: 'boy', general: [{ meaning: { fr: 'un <sens> "cité"' } }] };
   const verse = catalog.adam.religious.islam[0];
   catalog.adam.religious.islam = [{ verses: { ar: [], fr: [] } }, { verses: { ar: [{quote:'autre'}, ...verse.verses.ar], fr: [{quote:'autre'}, ...verse.verses.fr] } }];
   writeFileSync(catalogPath, JSON.stringify(catalog));
-  const fixture = join(dir, 'content/prenoms/gabriel.md');
-  writeFileSync(fixture, '---\nslug: /prenoms/gabriel/\ncatalog: gabriel\ntitle: Gabriel\nmeta_description: Un <sens> "cité"\n---\n\n# Gabriel : sens\n\nUn prénom.\n');
+  const fixture = join(dir, 'content/prenoms/zabriel.md');
+  writeFileSync(fixture, '---\nslug: /prenoms/zabriel/\ncatalog: zabriel\ntitle: Zabriel\nmeta_description: Un <sens> "cité"\n---\n\n# Zabriel : sens\n\nUn prénom.\n');
   const run = () => spawnSync(process.execPath, ['scripts/prenoms.mjs'], { cwd: dir, encoding: 'utf8' });
   let result = run(); assert.equal(result.status, 0, result.stderr);
   const read = p => readFileSync(join(dir, p), 'utf8');
   const index = read('public/prenoms/index.html'), sitemap = read('public/sitemap.xml');
-  assert.match(index, /href="\/prenoms\/gabriel\/"/); assert.match(index, /un &lt;sens&gt; &quot;cité&quot;/);
-  assert.match(sitemap, /<loc>https:\/\/www\.bebebonjour\.com\/prenoms\/gabriel\/<\/loc>/);
+  assert.match(index, /href="\/prenoms\/zabriel\/"/); assert.match(index, /un &lt;sens&gt; &quot;cité&quot;/);
+  assert.match(sitemap, /<loc>https:\/\/www\.bebebonjour\.com\/prenoms\/zabriel\/<\/loc>/);
   assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].slice(0, 3).map(x => x[1]), ['https://www.bebebonjour.com/', 'https://www.bebebonjour.com/confidentialite/', 'https://www.bebebonjour.com/prenoms/']);
-  for (const slug of ['adam', 'mohamed', 'inaya', 'noor', 'lina', 'gabriel']) {
+  for (const slug of ['adam', 'mohamed', 'inaya', 'noor', 'lina', 'zabriel']) {
     const html = read(`public/prenoms/${slug}/index.html`);
     const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)];
     assert.equal(scripts.length, 1); const graph = JSON.parse(scripts[0][1])['@graph'];
@@ -64,8 +64,31 @@ test('generator discovers pages, preserves verses and removes stale pages', t =>
   const graph = JSON.parse(index.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
   assert.equal(graph[0]['@type'], 'CollectionPage'); assert.equal(graph[0].mainEntity.itemListElement.length, readdirSync(join(dir, 'content/prenoms')).filter(f => f.endsWith('.md')).length);
   assert.match(index, /<script src="\/prenoms\/prenoms.js" defer><\/script>/);
+  const guide = 'annoncer-naissance-famille-au-pays', guideHtml = read(`public/guides/${guide}/index.html`), guidesIndex = read('public/guides/index.html');
+  assert.match(guideHtml, /<p class="message-ar" lang="ar" dir="rtl">[^<]+<\/p>/);
+  assert.match(guideHtml, /<strong>[^<]+<\/strong>/); assert.match(guideHtml, /<span lang="ar" dir="rtl">[^<]+<\/span>/);
+  assert.match(guideHtml, /Autres guides :/); assert.match(index, /href="\/guides\/">nos guides/);
+  assert.match(guidesIndex, new RegExp(`href="/guides/${guide}/"`));
+  assert.match(sitemap, new RegExp(`<loc>https://www.bebebonjour.com/guides/${guide}/</loc>`));
+  for (const html of [guideHtml, guidesIndex]) {
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+    assert.equal(graph[0]['@type'], html === guideHtml ? 'Article' : 'CollectionPage');
+    assert.equal(graph[1]['@type'], 'BreadcrumbList');
+    if (html === guidesIndex) assert.equal(graph[0].mainEntity.itemListElement.length, 6);
+  }
+  const guidePath = join(dir, `content/guides/${guide}.md`), original = readFileSync(guidePath, 'utf8');
+  writeFileSync(guidePath, original + '\n[Absent](/prenoms/absent/)\n');
+  result = run(); assert.notEqual(result.status, 0); assert.match(result.stderr, /annoncer-naissance-famille-au-pays/); assert.match(result.stderr, /\/prenoms\/absent\//);
+  const otherGuide = read('content/guides/choisir-prenom-francais-arabe.md');
+  for (const field of ['title', 'meta_description']) {
+    const value = otherGuide.match(new RegExp(`^${field}: (.*)$`, 'm'))[1];
+    writeFileSync(guidePath, original.replace(new RegExp(`^${field}: .*$`, 'm'), `${field}: ${value}`));
+    result = run(); assert.notEqual(result.status, 0); assert.match(result.stderr, /duplicate/);
+  }
+  rmSync(guidePath); result = run(); assert.equal(result.status, 0, result.stderr);
+  assert.ok(!existsSync(join(dir, `public/guides/${guide}`)));
   rmSync(fixture); result = run(); assert.equal(result.status, 0, result.stderr);
-  assert.ok(!existsSync(join(dir, 'public/prenoms/gabriel')));
+  assert.ok(!existsSync(join(dir, 'public/prenoms/zabriel')));
   const adam = join(dir, 'content/prenoms/adam.md'); writeFileSync(adam, readFileSync(adam, 'utf8').replace('Et Il apprit à Adam', 'Altéré à Adam'));
   result = run(); assert.notEqual(result.status, 0); assert.match(result.stderr, /adam\.md/);
 });

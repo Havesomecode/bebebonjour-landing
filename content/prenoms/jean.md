@@ -21,9 +21,7 @@ En 2025, Jean est le 103e prénom le plus donné aux garçons en France, avec 58
 
 Comptez les Jean de la famille, composés compris : le bébé rejoint la liste.
 
-Dans un message en arabe, puis le sens : « الله يمنّ بفضله ».
-
-Aucun verset du Coran n'est associé à Jean dans le catalogue de Bébé Bonjour.
+Dans un message en arabe, donnez le sens : « الله يمنّ بفضله ».
 
 ## Son annonce à écouter
 

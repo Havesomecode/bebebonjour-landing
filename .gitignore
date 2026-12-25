@@ -5,4 +5,5 @@ dist
 .worktrees
 public/prenoms/index.html
 public/prenoms/*/
+public/guides/
 public/sitemap.xml

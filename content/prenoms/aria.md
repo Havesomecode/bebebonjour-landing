@@ -15,15 +15,13 @@ meta_description: Aria signifie « le chant, la mélodie ». Origine, orthograph
 
 ## En France
 
-Aria a été donné à 740 filles nés en France en 2025, ce qui le place au 59e rang. Autres graphies la même année : Arya (725, 61e).
+Aria a été donné à 740 filles nées en France en 2025, ce qui le place au 59e rang. Autres graphies la même année : Arya (725, 61e).
 
 ## Une idée pour annoncer Aria
 
 Citez la première chanson que vous lui avez chantée.
 
-Dans un message en arabe, puis le sens : « اللحن والأغنية ».
-
-Le catalogue de Bébé Bonjour ne cite aucun verset du Coran pour Aria.
+Dans un message en arabe, donnez le sens : « اللحن والأغنية ».
 
 ## Faire entendre « Aria »
 

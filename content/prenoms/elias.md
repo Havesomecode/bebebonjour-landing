@@ -21,9 +21,7 @@ En France, 510 garçons ont reçu le prénom Elias en 2025 : il occupe le 117e r
 
 Elias passe d'une langue à l'autre presque sans changer : un atout à signaler à la famille à l'étranger.
 
-Dans un message en arabe, puis le sens : « إلهي هو الرب ».
-
-Pour Elias, aucun verset du Coran ne figure au catalogue de Bébé Bonjour.
+Dans un message en arabe, donnez le sens : « إلهي هو الرب ».
 
 ## Une annonce qui finit par Elias
 

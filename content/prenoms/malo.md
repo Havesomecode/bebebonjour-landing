@@ -21,9 +21,7 @@ Malo a été donné à 1 730 garçons nés en France en 2025, ce qui le place 
 
 Un horizon marin en fond de photo raconte le voyage du saint sans un mot.
 
-Dans un message en arabe, puis le sens : « العهد المضيء ».
-
-Le catalogue de Bébé Bonjour ne cite aucun verset du Coran pour Malo.
+Dans un message en arabe, donnez le sens : « العهد المضيء ».
 
 ## Faire entendre « Malo »
 

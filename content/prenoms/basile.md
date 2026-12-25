@@ -23,8 +23,6 @@ Annoncez son arrivée à la manière d'une cour : heure, poids, et « longue vie
 
 À envoyer aux proches arabophones : Basile, « الملكي ».
 
-Aucun verset du Coran n'est associé à Basile dans le catalogue de Bébé Bonjour.
-
 ## Son annonce à écouter
 
 Vous racontez, Bébé Bonjour écrit pour votre bébé un texte en français ou en arabe, lu à voix haute, qui révèle « Basile » à la fin. Offert aux 50 premières familles, puis 10 €. [Commander mon annonce](/delivery) ou [écouter l'exemple d'Amal](https://www.bebebonjour.com/exemple/amal/), une famille fictive. Pour les nouveautés, [laissez votre adresse](https://www.bebebonjour.com/#liste).

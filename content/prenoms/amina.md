@@ -15,7 +15,7 @@ Amina était la mère du Prophète Muhammad ; elle mourut quand il était enfant
 
 ## En France
 
-Amina a été donné à 415 filles nés en France en 2025, ce qui le place au 122e rang. Autres graphies la même année : Aminah (5, 3 736e). On écrit aussi Amena.
+Amina a été donné à 415 filles nées en France en 2025, ce qui le place au 122e rang. Autres graphies la même année : Aminah (5, 3 736e). On écrit aussi Amena.
 
 ## Une idée pour annoncer Amina
 

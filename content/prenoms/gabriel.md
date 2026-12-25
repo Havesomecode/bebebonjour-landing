@@ -21,9 +21,7 @@ Gabriel a été donné à 4 625 garçons nés en France en 2025, ce qui le pla
 
 C'est le prénom d'un porteur de nouvelles : ouvrez votre message par « Nous avons une nouvelle à vous annoncer ».
 
-Dans un message en arabe, puis le sens : « الله قوّتي ».
-
-Le catalogue de Bébé Bonjour ne cite aucun verset du Coran pour Gabriel.
+Dans un message en arabe, donnez le sens : « الله قوّتي ».
 
 ## Faire entendre « Gabriel »
 

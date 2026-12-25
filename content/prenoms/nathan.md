@@ -23,8 +23,6 @@ Le sens est au passé, « il a donné » : commencez l'annonce par la date.
 
 En arabe, « لقد وهب » rend le sens du prénom Nathan.
 
-Le catalogue de Bébé Bonjour ne cite aucun verset du Coran pour Nathan.
-
 ## Faire entendre « Nathan »
 
 Et si vos proches découvraient Nathan à la dernière phrase ? Bébé Bonjour part de ce que vous racontez et prépare une annonce lue à voix haute, en français ou en arabe. Offert aux 50 premières familles, puis 10 €. Vous pouvez [écouter l'exemple d'Amal](https://www.bebebonjour.com/exemple/amal/), une famille fictive, puis [commander la vôtre](/delivery). Pas encore prêts ? [laissez votre adresse](https://www.bebebonjour.com/#liste).

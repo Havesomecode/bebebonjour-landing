@@ -21,9 +21,7 @@ En France, 3 070 filles ont reçu le prénom Louise en 2025 : il occupe le 1er
 
 Une Louise dans les générations précédentes ? Placez sa photo près de celle du bébé.
 
-Dans un message en arabe, puis le sens : « الشهيرة في المعركة ».
-
-Pour Louise, aucun verset du Coran ne figure au catalogue de Bébé Bonjour.
+Dans un message en arabe, donnez le sens : « الشهيرة في المعركة ».
 
 ## Une annonce qui finit par Louise
 

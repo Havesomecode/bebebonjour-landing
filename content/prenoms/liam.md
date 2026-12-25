@@ -21,9 +21,7 @@ Liam a été donné à 2 340 garçons nés en France en 2025, ce qui le place 
 
 Deux idées dans un seul nom : dites ce que vous voulez protéger et ce que vous lui souhaitez de vouloir.
 
-Dans un message en arabe, puis le sens : « الإرادة والحماية ».
-
-Le catalogue de Bébé Bonjour ne cite aucun verset du Coran pour Liam.
+Dans un message en arabe, donnez le sens : « الإرادة والحماية ».
 
 ## Faire entendre « Liam »
 

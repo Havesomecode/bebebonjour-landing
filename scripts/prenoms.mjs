@@ -7,8 +7,10 @@ const read = (path) => readFileSync(resolve(root, path), 'utf8');
 const catalog = JSON.parse(read('content/prenoms/catalog-excerpt.json'));
 const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
+// Non-breaking spaces, so French punctuation never starts a line.
+const french = s => s.replace(/ (?=[?!:;»])|(?<=«) /g, '\u00a0');
 function text(s) {
-  return s.split(/([\u0600-\u06ff]+(?:[\s\u0600-\u06ff]*[\u0600-\u06ff])?)/g).map((part, i) => i % 2 ? `<span lang="ar" dir="rtl">${escape(part)}</span>` : escape(part)).join('');
+  return french(s).split(/([\u0600-\u06ff]+(?:[\s\u0600-\u06ff]*[\u0600-\u06ff])?)/g).map((part, i) => i % 2 ? `<span lang="ar" dir="rtl">${escape(part)}</span>` : escape(part)).join('');
 }
 function inline(s) {
   const pattern = /(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g;
@@ -45,6 +47,7 @@ function renderBody(body, entry) {
     const heading = block.match(/^(#{1,2}) (.*)$/);
     if (heading) return `<h${heading[1].length}>${inline(heading[2])}</h${heading[1].length}>`;
     if (lines.length !== 1) throw new Error('Unexpected multiline paragraph');
+    if (/^[\u0600-\u06ff\s]+$/.test(block) && /[\u0600-\u06ff]/.test(block)) return `<p class="message-ar" lang="ar" dir="rtl">${escape(block)}</p>`;
     return `<p>${inline(block)}</p>`;
   }).join('\n');
 }
@@ -85,6 +88,7 @@ function shell({ title, description, path, type, graph, body, footer = '', scrip
   <footer>
     <a class="wordmark" href="/">Bébé Bonjour</a>
     <p>Faire-part de naissance à écouter · Français &amp; arabe</p>
+    <p><a href="/prenoms/">Sens des prénoms</a> · <a href="/guides/">Guides</a> · <a href="/exemple/amal/">Écouter l’exemple d’Amal</a></p>
     <p>© 2026 Bébé Bonjour · <a href="/confidentialite/">Confidentialité</a></p>
     ${footer}
   </footer>
@@ -92,24 +96,34 @@ function shell({ title, description, path, type, graph, body, footer = '', scrip
 </html>
 `;
 }
-const pages = readdirSync(resolve(root, 'content/prenoms')).filter(file => file.endsWith('.md')).map(file => {
-  try {
-    const slug = file.slice(0, -3);
-    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) throw new Error('Invalid filename');
-    const match = read(`content/prenoms/${file}`).match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
-    if (!match) throw new Error('Invalid front matter');
-    const meta = Object.fromEntries(match[1].split('\n').map(line => { const at = line.indexOf(': '); if (at < 1) throw new Error(`Invalid field: ${line}`); return [line.slice(0, at), line.slice(at + 2)]; }));
-    if (meta.slug !== `/prenoms/${slug}/` || !meta.title || !meta.meta_description || !Object.hasOwn(catalog, meta.catalog)) throw new Error('Invalid metadata');
-    const heading = match[2].match(/^# (.+)$/m)?.[1];
-    const name = heading?.split(/\s+(?=\(|:)/)[0]?.trim();
-    if (!name || name === heading) throw new Error('Missing displayed name');
-    const entry = catalog[meta.catalog];
-    return { slug, meta, heading, name, entry, body: renderBody(match[2], entry) };
-  } catch (error) { throw new Error(`${file}: ${error.message}`); }
-}).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
-
+function loadPages(section) {
+  return readdirSync(resolve(root, `content/${section}`)).filter(file => file.endsWith('.md')).map(file => {
+    try {
+      const slug = file.slice(0, -3);
+      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) throw new Error('Invalid filename');
+      const match = read(`content/${section}/${file}`).match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+      if (!match) throw new Error('Invalid front matter');
+      const meta = Object.fromEntries(match[1].split('\n').map(line => { const at = line.indexOf(': '); if (at < 1) throw new Error(`Invalid field: ${line}`); return [line.slice(0, at), line.slice(at + 2)]; }));
+      if (meta.slug !== `/${section}/${slug}/` || !meta.title || !meta.meta_description || (section === 'prenoms' && !Object.hasOwn(catalog, meta.catalog))) throw new Error('Invalid metadata');
+      const heading = match[2].match(/^# (.+)$/m)?.[1];
+      const name = section === 'prenoms' ? heading?.split(/\s+(?=\(|:)/)[0]?.trim() : meta.title;
+      if (!heading || !name || (section === 'prenoms' && name === heading)) throw new Error('Missing displayed name');
+      const entry = catalog[meta.catalog];
+      return { slug, meta, heading, name, entry, body: renderBody(match[2], entry) };
+    } catch (error) { throw new Error(`${file}: ${error.message}`); }
+  }).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+}
+const pages = loadPages('prenoms'), guides = loadPages('guides');
+const guideTrail = [['Accueil', '/'], ['Guides', '/guides/']];
+const guideLinks = list => list.map(p => `<a href="${p.meta.slug}">${escape(p.meta.title)}</a>`).join(' · ');
+function articlePage(page, items, footer) {
+  const { meta, heading, body } = page, url = host + meta.slug;
+  return shell({ title: meta.title, description: meta.meta_description, path: meta.slug, type: 'article',
+    graph: [{ '@type': 'Article', headline: heading, description: meta.meta_description, inLanguage: 'fr', url, mainEntityOfPage: url, author: org, publisher: org }, breadcrumb(items)],
+    body: `<main><article>\n${trail(items)}\n${body}\n</article></main>`, footer });
+}
 function namePage(page) {
-  const { slug, meta, heading, name, entry, body } = page;
+  const { meta, name, entry } = page;
   const peers = pages.filter(p => p.entry.gender === entry.gender);
   const at = peers.indexOf(page), close = [];
   for (const offset of [-2, -1, 1, 2, 3]) {
@@ -117,10 +131,7 @@ function namePage(page) {
     if (other !== page && !close.includes(other)) close.push(other);
   }
   const links = [...close.map(p => `<a href="${p.meta.slug}">${escape(p.name)}</a>`), '<a href="/prenoms/">Tous les prénoms</a>'].join(' · ');
-  const items = [...homeTrail, [name, meta.slug]], url = host + meta.slug;
-  return shell({ title: meta.title, description: meta.meta_description, path: meta.slug, type: 'article',
-    graph: [{ '@type': 'Article', headline: heading, description: meta.meta_description, inLanguage: 'fr', url, mainEntityOfPage: url, author: org, publisher: org }, breadcrumb(items)],
-    body: `<main><article>\n${trail(items)}\n${body}\n</article></main>`, footer: `<p>Prénoms proches : ${links}</p>` });
+  return articlePage(page, [...homeTrail, [name, meta.slug]], `<p>Prénoms proches : ${links}</p><p>Guides : ${guideLinks(guides)}</p>`);
 }
 const title = 'Sens des prénoms en français et en arabe | Bébé Bonjour';
 const description = 'Cherchez un prénom et lisez son sens, son origine, ses orthographes et son écriture en arabe.';
@@ -135,10 +146,27 @@ const sections = letters.map(letter => `<section class="letter-section" data-let
 const index = shell({ title, description, path: '/prenoms/', type: 'website',
   graph: [{ '@type': 'CollectionPage', name: title, description, url: host + '/prenoms/', inLanguage: 'fr', isPartOf: { '@id': `${host}/#website` }, publisher: org, mainEntity: { '@type': 'ItemList', itemListElement: pages.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: host + p.meta.slug })) } }, breadcrumb(homeTrail)],
   script: '<script src="/prenoms/prenoms.js" defer></script>',
-  body: `<main class="index-main">${trail(homeTrail)}<h1>Que veut dire son prénom ?</h1><p>Cherchez un prénom pour lire son sens, son origine et ses orthographes.</p><div class="search" hidden><label for="search">Chercher un prénom</label><input id="search" type="search" placeholder="Noor, Mohammed, نور…"><p class="search-status" aria-live="polite"></p><button type="button" class="clear-search" hidden>Effacer la recherche</button></div><nav class="letters" aria-label="Aller à une lettre">${letters.map(l => `<a href="#lettre-${l.toLowerCase()}" data-letter="${escape(l)}">${escape(l)}</a>`).join('')}</nav>${sections}</main>` });
-const output = resolve(root, 'public/prenoms');
+  body: `<main class="index-main">${trail(homeTrail)}<h1>Que veut dire son prénom ?</h1><p>Cherchez un prénom pour lire son sens, son origine et ses orthographes.</p><p>Pour l’annoncer ensuite, lisez <a href="/guides/">nos guides</a>.</p><div class="search" hidden><label for="search">Chercher un prénom</label><input id="search" type="search" placeholder="Noor, Mohammed, نور…"><p class="search-status" aria-live="polite"></p><button type="button" class="clear-search" hidden>Effacer la recherche</button></div><nav class="letters" aria-label="Aller à une lettre">${letters.map(l => `<a href="#lettre-${l.toLowerCase()}" data-letter="${escape(l)}">${escape(l)}</a>`).join('')}</nav>${sections}</main>` });
+const guideTitle = 'Guides : annoncer une naissance en français et en arabe | Bébé Bonjour';
+const guideDescription = 'Textes de faire-part, félicitations, réponses à mabrouk et invitation à l’aqiqa, en arabe avec leur traduction française, prêts à copier.';
+const guideIndex = shell({ title: guideTitle, description: guideDescription, path: '/guides/', type: 'website',
+  graph: [{ '@type': 'CollectionPage', name: guideTitle, description: guideDescription, url: host + '/guides/', inLanguage: 'fr', isPartOf: { '@id': `${host}/#website` }, publisher: org, mainEntity: { '@type': 'ItemList', itemListElement: guides.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: host + p.meta.slug })) } }, breadcrumb(guideTrail)],
+  body: `<main class="index-main">${trail(guideTrail)}<h1>Annoncer une naissance en français et en arabe</h1><p>Des textes à copier, en arabe avec leur traduction, et des repères pour choisir le prénom.</p><ul class="guide-list">${guides.map(p => `<li><a class="name-card" href="${p.meta.slug}"><span class="name-latin">${text(p.meta.title)}</span><span class="name-meaning">${escape(p.meta.meta_description)}</span></a></li>`).join('')}</ul></main>` });
+const rendered = new Map([['/prenoms/', index], ['/guides/', guideIndex],
+  ...pages.map(p => [p.meta.slug, namePage(p)]),
+  ...guides.map(p => [p.meta.slug, articlePage(p, [...guideTrail, [p.name, p.meta.slug]], `<p>Autres guides : ${guideLinks(guides.filter(other => other !== p))}</p>`)])]);
+const titles = new Map(), descriptions = new Map();
+for (const [path, html] of rendered) {
+  for (const [pattern, seen, label] of [[/<title>(.*?)<\/title>/, titles, 'title'], [/<meta name="description" content="([^"]*)">/, descriptions, 'meta description']]) {
+    const value = html.match(pattern)[1];
+    if (seen.has(value)) throw new Error(`${path}: duplicate ${label} with ${seen.get(value)}`);
+    seen.set(value, path);
+  }
+  for (const [, link] of html.matchAll(/<a\b[^>]*\bhref="(\/(?:prenoms|guides)\/[^"]*)"/g)) if (!rendered.has(link)) throw new Error(`${path}: broken link ${link}`);
+}
+const output = resolve(root, 'public/prenoms'), guideOutput = resolve(root, 'public/guides');
 for (const item of readdirSync(output, { withFileTypes: true })) if (item.isDirectory()) rmSync(resolve(output, item.name), { recursive: true });
-for (const p of pages) { const dir = resolve(root, 'public', '.' + p.meta.slug); mkdirSync(dir, { recursive: true }); writeFileSync(resolve(dir, 'index.html'), namePage(p)); }
-writeFileSync(resolve(output, 'index.html'), index);
-const urls = ['/', '/confidentialite/', '/prenoms/', ...pages.map(p => p.meta.slug)];
+rmSync(guideOutput, { recursive: true, force: true });
+for (const [path, html] of rendered) { const dir = resolve(root, 'public', '.' + path); mkdirSync(dir, { recursive: true }); writeFileSync(resolve(dir, 'index.html'), html); }
+const urls = ['/', '/confidentialite/', '/prenoms/', ...pages.map(p => p.meta.slug), '/guides/', ...guides.map(p => p.meta.slug)];
 writeFileSync(resolve(root, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(url => `  <url><loc>${host}${url}</loc></url>`).join('\n')}\n</urlset>\n`);

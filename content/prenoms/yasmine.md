@@ -15,7 +15,7 @@ Le jasmin est une plante grimpante dont les fleurs parfumées servent en parfume
 
 ## En France
 
-Yasmine a été donné à 820 filles nés en France en 2025, ce qui le place au 52e rang. Autres graphies la même année : Jasmine (390, 136e), Yasmina (65, 632e), Yasmin (30, 1 191e).
+Yasmine a été donné à 820 filles nées en France en 2025, ce qui le place au 52e rang. Autres graphies la même année : Jasmine (390, 136e), Yasmina (65, 632e), Yasmin (30, 1 191e).
 
 ## Une idée pour annoncer Yasmine
 

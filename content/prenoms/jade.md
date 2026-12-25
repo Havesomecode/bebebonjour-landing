@@ -15,15 +15,13 @@ L'espagnol *piedra de ijada*, « pierre du flanc », rappelle qu'on prêtait au 
 
 ## En France
 
-Jade a été donné à 2 925 filles nés en France en 2025, ce qui le place au 2e rang.
+Jade a été donné à 2 925 filles nées en France en 2025, ce qui le place au 2e rang.
 
 ## Une idée pour annoncer Jade
 
 Choisissez un vert doux pour le faire-part : le prénom donne la couleur.
 
 À envoyer aux proches arabophones : Jade, « الحجر الأخضر الكريم ».
-
-Le catalogue de Bébé Bonjour ne cite aucun verset du Coran pour Jade.
 
 ## Faire entendre « Jade »
 

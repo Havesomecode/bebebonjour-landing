@@ -38,7 +38,10 @@ synthetic verification clients kept outside the public entrypoint.
   unknown routes use the noindex `404.html` rather than a catch-all rewrite.
 - `public/robots.txt` points to the build-generated sitemap on `https://www.bebebonjour.com`.
   Each `content/prenoms/*.md` file produces a name page during build and dev; the
-  generator also creates `/prenoms/`, same-gender nearby links and JSON-LD. It removes
+  generator also creates `/prenoms/`, same-gender nearby links and JSON-LD. Each
+  `content/guides/*.md` file likewise produces `/guides/<slug>/`, listed on `/guides/`;
+  all-Arabic paragraphs render right to left (`content/guides-demande.md` holds the
+  research notes and is not published). It removes
   obsolete generated pages. `public/llms.txt` describes the service for readers.
   After deploying added pages, run `npm run indexnow` to notify IndexNow.
   Verses come from `content/prenoms/catalog-excerpt.json`, copied from

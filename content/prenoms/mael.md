@@ -23,8 +23,6 @@ Une attache bretonne dans la famille ? C'est le moment de la nommer : un lieu, u
 
 En arabe, « الأمير والقائد » rend le sens du prénom Maël.
 
-Le catalogue de Bébé Bonjour ne cite aucun verset du Coran pour Maël.
-
 ## Faire entendre « Maël »
 
 Et si vos proches découvraient Maël à la dernière phrase ? Bébé Bonjour part de ce que vous racontez et prépare une annonce lue à voix haute, en français ou en arabe. Offert aux 50 premières familles, puis 10 €. Vous pouvez [écouter l'exemple d'Amal](https://www.bebebonjour.com/exemple/amal/), une famille fictive, puis [commander la vôtre](/delivery). Pas encore prêts ? [laissez votre adresse](https://www.bebebonjour.com/#liste).

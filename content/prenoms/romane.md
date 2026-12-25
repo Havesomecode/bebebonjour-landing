@@ -21,9 +21,7 @@ En 2025, Romane est le 39e prénom le plus donné aux filles en France, avec 1�
 
 Un voyage à Rome derrière ce choix ? Une ligne et une vieille photo le raconteront.
 
-Dans un message en arabe, puis le sens : « الرومانية ».
-
-Aucun verset du Coran n'est associé à Romane dans le catalogue de Bébé Bonjour.
+Dans un message en arabe, donnez le sens : « الرومانية ».
 
 ## Son annonce à écouter
 

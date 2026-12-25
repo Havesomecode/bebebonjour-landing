@@ -15,15 +15,13 @@ Très en vogue en France et en Angleterre au XIIe siècle, Alice revient au XIXe
 
 ## En France
 
-Alice a été donné à 2 130 filles nés en France en 2025, ce qui le place au 10e rang.
+Alice a été donné à 2 130 filles nées en France en 2025, ce qui le place au 10e rang.
 
 ## Une idée pour annoncer Alice
 
 Empruntez au conte son entrée en matière : « Il était une fois, à la maternité ».
 
 À envoyer aux proches arabophones : Alice, « ذات الطبع النبيل ».
-
-Le catalogue de Bébé Bonjour ne cite aucun verset du Coran pour Alice.
 
 ## Faire entendre « Alice »
 

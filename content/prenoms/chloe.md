@@ -23,8 +23,6 @@ Née au printemps ? Dites-le. Née en hiver ? Dites qu'elle apporte le sien.
 
 En arabe, « البرعم الأخضر » rend le sens du prénom Chloé.
 
-Aucun verset du Coran n'est associé à Chloé dans le catalogue de Bébé Bonjour.
-
 ## Son annonce à écouter
 
 Vous racontez, Bébé Bonjour écrit pour votre bébé un texte en français ou en arabe, lu à voix haute, qui révèle « Chloé » à la fin. Offert aux 50 premières familles, puis 10 €. [Commander mon annonce](/delivery) ou [écouter l'exemple d'Amal](https://www.bebebonjour.com/exemple/amal/), une famille fictive. Pour les nouveautés, [laissez votre adresse](https://www.bebebonjour.com/#liste).

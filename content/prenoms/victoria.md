@@ -15,15 +15,13 @@ Victoria était la déesse romaine de la victoire, puis le nom d'une martyre d'A
 
 ## En France
 
-Victoria a été donné à 1 215 filles nés en France en 2025, ce qui le place au 36e rang.
+Victoria a été donné à 1 215 filles nées en France en 2025, ce qui le place au 36e rang.
 
 ## Une idée pour annoncer Victoria
 
 Une famille entre plusieurs langues le prononcera sans effort ; dites-le dans l'annonce.
 
-Dans un message en arabe, puis le sens : « النصر ».
-
-Le catalogue de Bébé Bonjour ne cite aucun verset du Coran pour Victoria.
+Dans un message en arabe, donnez le sens : « النصر ».
 
 ## Faire entendre « Victoria »
 

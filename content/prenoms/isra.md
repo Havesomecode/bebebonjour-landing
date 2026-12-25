@@ -15,7 +15,7 @@ Dans la tradition islamique, l'Isra est le voyage nocturne miraculeux du Prophè
 
 ## En France
 
-Isra a été donné à 240 filles nés en France en 2025, ce qui le place au 238e rang. Autres graphies la même année : Israa (165, 335e), Esra (100, 477e), Esraa (25, 1 465e).
+Isra a été donné à 240 filles nées en France en 2025, ce qui le place au 238e rang. Autres graphies la même année : Israa (165, 335e), Esra (100, 477e), Esraa (25, 1 465e).
 
 ## Une idée pour annoncer Isra
 

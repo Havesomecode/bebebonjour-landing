@@ -21,9 +21,7 @@ En 2025, Théo est le 42e prénom le plus donné aux garçons en France, avec 1�
 
 Une phrase suffit : « Nous avons reçu Théo ».
 
-Dans un message en arabe, puis le sens : « عطية الله ».
-
-Aucun verset du Coran n'est associé à Théo dans le catalogue de Bébé Bonjour.
+Dans un message en arabe, donnez le sens : « عطية الله ».
 
 ## Son annonce à écouter
 

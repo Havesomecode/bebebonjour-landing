@@ -21,9 +21,7 @@ En 2025, Léonie est le 25e prénom le plus donné aux filles en France, avec 1�
 
 Un prénom doux pour un sens de lionne : le contraste peut faire sourire dans le message.
 
-Dans un message en arabe, puis le sens : « المنسوبة إلى الأسد ».
-
-Aucun verset du Coran n'est associé à Léonie dans le catalogue de Bébé Bonjour.
+Dans un message en arabe, donnez le sens : « المنسوبة إلى الأسد ».
 
 ## Son annonce à écouter
 

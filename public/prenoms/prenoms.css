@@ -22,7 +22,8 @@ ul { padding-left: 1.35rem; margin: 1rem 0 1.5rem; }
 li { padding-left: .25rem; margin-bottom: .6rem; }
 [lang=ar] { font-family: Amiri, serif; }
 span[lang=ar] { font-size: 1.2em; line-height: 1; }
-blockquote { margin: 1.6rem 0; padding: clamp(1.35rem, 4vw, 2.25rem); border: 1px solid var(--rule); border-radius: 1rem; background: var(--card); }
+blockquote, .message-ar { margin: 1.6rem 0; padding: clamp(1.35rem, 4vw, 2.25rem); border: 1px solid var(--rule); border-radius: 1rem; background: var(--card); }
+.message-ar { font-size: 1.5rem; line-height: 1.9; color: var(--forest); }
 .verse-ar { font-size: clamp(1.8rem, 5vw, 2.5rem); line-height: 1.8; color: var(--forest); }
 .verse-fr { font-family: Newsreader, Georgia, serif; font-size: 1.35rem; line-height: 1.5; }
 cite { display: block; color: var(--muted); font-size: .82rem; font-style: normal; }
@@ -51,6 +52,9 @@ footer p { margin-bottom: .5rem; }
 .name-latin { font: 400 1.65rem/1.25 Newsreader, Georgia, serif; }
 .name-arabic { color: var(--forest); font: 1.65rem/1.5 Amiri, serif; white-space: nowrap; }
 .name-meaning { display: block; color: var(--muted); font-size: .9rem; line-height: 1.45; }
+.guide-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.5rem; list-style: none; margin: 2rem 0; padding: 0; }
+.guide-list li { margin: 0; padding: 0; border-bottom: 1px solid var(--rule); }
+@media (max-width: 700px) { .guide-list { grid-template-columns: 1fr; } }
 [hidden] { display: none !important; }
 @media (max-width: 900px) { .letter-section ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .index-main { padding-top: 2rem; } .letter-section { grid-template-columns: 2.5rem minmax(0, 1fr); padding: 1rem 0 2rem; } .letter-section h2 { font-size: 2.4rem; } .letter-section ul { grid-template-columns: 1fr; } }

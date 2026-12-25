@@ -15,15 +15,13 @@ Des Juifs hellénisés l'ont adopté très tôt pour traduire Ève (voir [Eva](/
 
 ## En France
 
-Zoé a été donné à 1 430 filles nés en France en 2025, ce qui le place au 30e rang. Autres graphies la même année : Zoë (35, 1 090e), Zoe (20, 1 567e).
+Zoé a été donné à 1 430 filles nées en France en 2025, ce qui le place au 30e rang. Autres graphies la même année : Zoë (35, 1 090e), Zoe (20, 1 567e).
 
 ## Une idée pour annoncer Zoé
 
 L'annonce la plus courte possible lui va : « La vie, en trois lettres : Zoé ».
 
 En arabe, « الحياة » rend le sens du prénom Zoé.
-
-Le catalogue de Bébé Bonjour ne cite aucun verset du Coran pour Zoé.
 
 ## Faire entendre « Zoé »
 

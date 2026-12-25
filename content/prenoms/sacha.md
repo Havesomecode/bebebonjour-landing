@@ -21,9 +21,7 @@ En 2025, Sacha est le 12e prénom le plus donné aux garçons en France, avec 2�
 
 Vos proches connaissent Sasha ou Sacha ? Écrivez la bonne orthographe en grand, une fois pour toutes.
 
-Dans un message en arabe, puis le sens : « حامي الناس ».
-
-Aucun verset du Coran n'est associé à Sacha dans le catalogue de Bébé Bonjour.
+Dans un message en arabe, donnez le sens : « حامي الناس ».
 
 ## Son annonce à écouter
 

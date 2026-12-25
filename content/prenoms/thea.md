@@ -15,15 +15,13 @@ Théa abrège Dorothée, mais aussi Théodora ou Thérèse. Dorothée réunit *d
 
 ## En France
 
-Théa a été donné à 825 filles nés en France en 2025, ce qui le place au 51e rang. Autres graphies la même année : Téa (70, 613e), Thea (35, 1 089e).
+Théa a été donné à 825 filles nées en France en 2025, ce qui le place au 51e rang. Autres graphies la même année : Téa (70, 613e), Thea (35, 1 089e).
 
 ## Une idée pour annoncer Théa
 
 Pour des cousins prénommés Théo, ce miroir de syllabes mérite une ligne.
 
 À envoyer aux proches arabophones : Théa, « عطية الله ».
-
-Le catalogue de Bébé Bonjour ne cite aucun verset du Coran pour Théa.
 
 ## Faire entendre « Théa »
 

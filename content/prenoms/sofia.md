@@ -21,9 +21,7 @@ En 2025, Sofia est le 29e prénom le plus donné aux filles en France, avec 1 
 
 Demandez à l'aîné de la famille un conseil pour elle, et glissez-le dans l'annonce.
 
-Dans un message en arabe, puis le sens : « الحكمة ».
-
-Aucun verset du Coran n'est associé à Sofia dans le catalogue de Bébé Bonjour.
+Dans un message en arabe, donnez le sens : « الحكمة ».
 
 ## Son annonce à écouter
 
