@@ -11,7 +11,7 @@ meta_description: Mohamed (محمد) signifie « loué, digne d'éloges ». Sens
 
 ## Sens et origine
 
-Le prénom est d'origine arabe. Son sens, « loué, digne d'éloges », vient de la fiche *Muhammad* de Behind the Name. En France, Mohamed est le 21e prénom de garçon le plus donné en 2025, toutes orthographes confondues (fichier des prénoms de l'INSEE).
+Le prénom est d'origine arabe. Son sens, « loué, digne d'éloges », vient de la fiche *Muhammad* de Behind the Name. En France, Mohamed est le 21e prénom de garçon le plus donné en 2025, avec 1 790 naissances ; les graphies Mohammed (290), Muhammad (220) et Mohammad (145) sont comptées à part (fichier des prénoms de l'INSEE).
 
 ## Les orthographes
 
