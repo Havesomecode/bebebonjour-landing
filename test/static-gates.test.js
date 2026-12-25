@@ -37,13 +37,9 @@ test("the Amal example is a static, non-indexed copy with no private capability"
 
 test("robots.txt points to a sitemap of indexable pages only", async () => {
   const robots = await readFile(new URL("../public/robots.txt", import.meta.url), "utf8");
-  const sitemap = await readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8");
   assert.match(robots, /^User-agent: \*$/m);
   assert.match(robots, /^Sitemap: https:\/\/www\.bebebonjour\.com\/sitemap\.xml$/m);
   assert.doesNotMatch(robots, /announcements/, "noindex must stay readable by crawlers");
-  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  assert.deepEqual(urls, ["https://www.bebebonjour.com/", "https://www.bebebonjour.com/confidentialite/", ...["adam", "mohamed", "inaya", "noor", "lina"].map((name) => `https://www.bebebonjour.com/prenoms/${name}/`)]);
-  assert.match(sitemap, /^<\?xml version="1\.0" encoding="UTF-8"\?>\n<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
 });
 
 test("dormant hosted client remains pinned but is absent from the public bundle entry", () => {
@@ -104,14 +100,25 @@ test("delivery, announcements and interest routes proxy to the exact Railway ori
   assert.equal(vercel.redirects, undefined);
   assert.deepEqual(vercel.rewrites, [
     { source: "/delivery", destination: `${origin}/delivery` },
+    { source: "/delivery/", destination: `${origin}/delivery` },
     { source: "/delivery/:path*", destination: `${origin}/delivery/:path*` },
     { source: "/announcements/:path*", destination: `${origin}/announcements/:path*` },
     { source: "/demo", destination: "/demo.html" },
     { source: "/interest/subscribe", destination: `${origin}/interest/subscribe` },
     { source: "/interest/confirm", destination: `${origin}/interest/confirm` },
     { source: "/interest/unsubscribe", destination: `${origin}/interest/unsubscribe` },
-    { source: "/(.*)", destination: "/index.html" },
   ]);
+});
+
+test("metadata, error page and machine-readable service facts stay public and consistent", async () => {
+  const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  const offer = graph.find(item => item['@type'] === 'Service').offers;
+  assert.equal(offer.description, 'Offert aux 50 premières familles, puis 10 €.');
+  assert.ok(html.replaceAll('&nbsp;', ' ').includes(offer.description));
+  assert.equal(offer.price, '0');
+  assert.match(await readFile(new URL('../public/404.html', import.meta.url), 'utf8'), /name="robots" content="noindex/);
+  assert.doesNotMatch(await readFile(new URL('../public/llms.txt', import.meta.url), 'utf8'), /\/announcements\//);
+  assert.ok(!vercel.rewrites.some(r => r.source === '/(.*)'));
 });
 
 test("landing CSP does not apply to the proxied delivery pages, which send their own", () => {

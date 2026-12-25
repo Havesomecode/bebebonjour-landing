@@ -3,3 +3,6 @@ dist
 .DS_Store
 .vercel
 .worktrees
+public/prenoms/index.html
+public/prenoms/*/
+public/sitemap.xml

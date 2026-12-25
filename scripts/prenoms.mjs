@@ -1,11 +1,9 @@
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (path) => readFileSync(resolve(root, path), 'utf8');
-const names = ['adam', 'mohamed', 'inaya', 'noor', 'lina'];
-const labels = ['Adam', 'Mohamed', 'Inaya', 'Noor', 'Lina'];
 const catalog = JSON.parse(read('content/prenoms/catalog-excerpt.json'));
 const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
@@ -33,10 +31,14 @@ function renderBody(body, entry) {
     if (lines[0].startsWith('> ')) {
       if (lines.length !== 3 || lines.some(line => !line.startsWith('> '))) throw new Error('Expected a three-line verse');
       const [ar, fr, citation] = lines.map(line => line.slice(2));
-      const verse = entry?.religious?.islam?.[0]?.verses;
-      const originalAr = verse?.ar?.[0]?.quote;
-      const originalFr = verse?.fr?.[0]?.quote;
-      if (!originalAr || !originalFr || ar.normalize('NFC') !== originalAr.normalize('NFC') || looseFrench(fr) !== looseFrench(originalFr)) throw new Error('Draft verse differs from catalog');
+      let originalAr, originalFr;
+      for (const { verses } of entry?.religious?.islam || []) {
+        for (let i = 0; i < (verses?.ar?.length || 0); i++) {
+          const a = verses.ar[i]?.quote, f = verses.fr?.[i]?.quote;
+          if (a && f && ar.normalize('NFC') === a.normalize('NFC') && looseFrench(fr) === looseFrench(f)) [originalAr, originalFr] = [a, f];
+        }
+      }
+      if (!originalAr) throw new Error('Draft verse differs from catalog');
       return `<blockquote>\n  <p class="verse-ar" lang="ar" dir="rtl">${escape(originalAr)}</p>\n  <p class="verse-fr">« ${escape(originalFr)} »</p>\n  <cite>${escape(citation)}</cite>\n</blockquote>`;
     }
     if (lines.every(line => line.startsWith('- '))) return `<ul>\n${lines.map(line => `  <li>${inline(line.slice(2))}</li>`).join('\n')}\n</ul>`;
@@ -46,24 +48,97 @@ function renderBody(body, entry) {
     return `<p>${inline(block)}</p>`;
   }).join('\n');
 }
-function makePage(name) {
-  const source = read(`content/prenoms/${name}.md`);
-  const match = source.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
-  if (!match) throw new Error(`Invalid front matter: ${name}`);
-  const meta = Object.fromEntries(match[1].split('\n').map(line => { const at = line.indexOf(': '); if (at < 1) throw new Error(`Invalid field: ${line}`); return [line.slice(0, at), line.slice(at + 2)]; }));
-  if (meta.slug !== `/prenoms/${name}/` || !meta.title || !meta.meta_description || !catalog[meta.catalog]) throw new Error(`Invalid metadata: ${name}`);
-  const url = `https://www.bebebonjour.com${meta.slug}`;
-  const links = names.map((item, i) => item === name ? `<span aria-current="page">${labels[i]}</span>` : `<a href="/prenoms/${item}/">${labels[i]}</a>`).join(' · ');
-  return `<!doctype html>\n<html lang="fr">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>${escape(meta.title)}</title>\n  <meta name="description" content="${escape(meta.meta_description)}">\n  <link rel="canonical" href="${url}">\n  <meta property="og:type" content="article">\n  <meta property="og:title" content="${escape(meta.title)}">\n  <meta property="og:description" content="${escape(meta.meta_description)}">\n  <meta property="og:url" content="${url}">\n  <meta property="og:locale" content="fr_FR">\n  <meta property="og:site_name" content="Bébé Bonjour">\n  <meta name="theme-color" content="#f5f0e6">\n  <link rel="icon" href="/favicon.ico">\n  <link rel="stylesheet" href="/prenoms/prenoms.css">\n</head>\n<body>\n  <header class="site-header">\n    <a class="wordmark" href="/" aria-label="Bébé Bonjour, accueil"><span>Bébé</span> Bonjour</a>\n    <a class="button" href="/delivery">Commander</a>\n  </header>\n  <main><article>\n${renderBody(match[2], catalog[meta.catalog])}\n  </article></main>\n  <footer>\n    <a class="wordmark" href="/">Bébé Bonjour</a>\n    <p>Faire-part de naissance à écouter · Français &amp; arabe</p>\n    <p>© 2026 Bébé Bonjour · <a href="/confidentialite/">Confidentialité</a></p>\n    <p>Sens des prénoms : ${links}</p>\n  </footer>\n</body>\n</html>\n`;
+const host = 'https://www.bebebonjour.com';
+const org = { '@type': 'Organization', '@id': `${host}/#organization`, name: 'Bébé Bonjour', url: `${host}/` };
+const json = value => JSON.stringify(value).replaceAll('<', '\\u003c');
+const breadcrumb = items => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: host + path })) });
+const trail = items => `<nav class="breadcrumb" aria-label="Fil d’Ariane">${items.map(([name, path], i) => i === items.length - 1 ? `<span aria-current="page">${escape(name)}</span>` : `<a href="${path}">${escape(name)}</a>`).join(' <span aria-hidden="true">›</span> ')}</nav>`;
+const homeTrail = [['Accueil', '/'], ['Prénoms', '/prenoms/']];
+function shell({ title, description, path, type, graph, body, footer = '', script = '' }) {
+  const url = host + path;
+  return `<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escape(title)}</title>
+  <meta name="description" content="${escape(description)}">
+  <link rel="canonical" href="${url}">
+  <meta property="og:type" content="${type}">
+  <meta property="og:title" content="${escape(title)}">
+  <meta property="og:description" content="${escape(description)}">
+  <meta property="og:url" content="${url}">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Bébé Bonjour">
+  <meta name="theme-color" content="#f5f0e6">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/prenoms/prenoms.css">
+  <script type="application/ld+json">${json({ '@context': 'https://schema.org', '@graph': graph })}</script>
+  ${script}
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="/" aria-label="Bébé Bonjour, accueil"><span>Bébé</span> Bonjour</a>
+    <a class="button" href="/delivery">Commander</a>
+  </header>
+  ${body}
+  <footer>
+    <a class="wordmark" href="/">Bébé Bonjour</a>
+    <p>Faire-part de naissance à écouter · Français &amp; arabe</p>
+    <p>© 2026 Bébé Bonjour · <a href="/confidentialite/">Confidentialité</a></p>
+    ${footer}
+  </footer>
+</body>
+</html>
+`;
 }
-const check = process.argv.slice(2);
-if (check.some(arg => arg !== '--check') || check.length > 1) throw new Error('Usage: node scripts/prenoms.mjs [--check]');
-let different = false;
-for (const name of names) {
-  const output = makePage(name);
-  const path = resolve(root, `public/prenoms/${name}/index.html`);
-  if (check.length) {
-    if (!existsSync(path) || readFileSync(path, 'utf8') !== output) { console.error(`Out of date: ${path}`); different = true; }
-  } else { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, output); }
+const pages = readdirSync(resolve(root, 'content/prenoms')).filter(file => file.endsWith('.md')).map(file => {
+  try {
+    const slug = file.slice(0, -3);
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) throw new Error('Invalid filename');
+    const match = read(`content/prenoms/${file}`).match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+    if (!match) throw new Error('Invalid front matter');
+    const meta = Object.fromEntries(match[1].split('\n').map(line => { const at = line.indexOf(': '); if (at < 1) throw new Error(`Invalid field: ${line}`); return [line.slice(0, at), line.slice(at + 2)]; }));
+    if (meta.slug !== `/prenoms/${slug}/` || !meta.title || !meta.meta_description || !Object.hasOwn(catalog, meta.catalog)) throw new Error('Invalid metadata');
+    const heading = match[2].match(/^# (.+)$/m)?.[1];
+    const name = heading?.split(/\s+(?=\(|:)/)[0]?.trim();
+    if (!name || name === heading) throw new Error('Missing displayed name');
+    const entry = catalog[meta.catalog];
+    return { slug, meta, heading, name, entry, body: renderBody(match[2], entry) };
+  } catch (error) { throw new Error(`${file}: ${error.message}`); }
+}).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+
+function namePage(page) {
+  const { slug, meta, heading, name, entry, body } = page;
+  const peers = pages.filter(p => p.entry.gender === entry.gender);
+  const at = peers.indexOf(page), close = [];
+  for (const offset of [-2, -1, 1, 2, 3]) {
+    const other = peers[(at + offset + peers.length * 2) % peers.length];
+    if (other !== page && !close.includes(other)) close.push(other);
+  }
+  const links = [...close.map(p => `<a href="${p.meta.slug}">${escape(p.name)}</a>`), '<a href="/prenoms/">Tous les prénoms</a>'].join(' · ');
+  const items = [...homeTrail, [name, meta.slug]], url = host + meta.slug;
+  return shell({ title: meta.title, description: meta.meta_description, path: meta.slug, type: 'article',
+    graph: [{ '@type': 'Article', headline: heading, description: meta.meta_description, inLanguage: 'fr', url, mainEntityOfPage: url, author: org, publisher: org }, breadcrumb(items)],
+    body: `<main><article>\n${trail(items)}\n${body}\n</article></main>`, footer: `<p>Prénoms proches : ${links}</p>` });
 }
-if (different) process.exitCode = 1;
+const title = 'Sens des prénoms en français et en arabe | Bébé Bonjour';
+const description = 'Cherchez un prénom et lisez son sens, son origine, ses orthographes et son écriture en arabe.';
+const groups = new Map();
+for (const p of pages) { const letter = p.name.normalize('NFD').replace(/\p{M}/gu, '')[0].toUpperCase(); if (!groups.has(letter)) groups.set(letter, []); groups.get(letter).push(p); }
+const letters = [...groups.keys()];
+const sections = letters.map(letter => `<section class="letter-section" data-letter="${escape(letter)}"><h2 id="lettre-${letter.toLowerCase()}">${escape(letter)}</h2><ul>${groups.get(letter).map(p => {
+  const e = p.entry, meaning = e.general[0].meaning.fr;
+  const search = [p.name, e.canonical?.latin, e.canonical?.arabic, ...(e.aliases?.latin || []), ...(e.aliases?.arabic || []), meaning].filter(Boolean).join(' ');
+  return `<li data-search="${escape(search)}"><a class="name-card" href="${p.meta.slug}"><span class="name-card-heading"><span class="name-latin">${escape(p.name)}</span>${e.canonical?.arabic ? `<span class="name-arabic" lang="ar" dir="rtl">${escape(e.canonical.arabic)}</span>` : ''}</span><span class="name-meaning">${escape(meaning)}</span></a></li>`;
+}).join('')}</ul></section>`).join('\n');
+const index = shell({ title, description, path: '/prenoms/', type: 'website',
+  graph: [{ '@type': 'CollectionPage', name: title, description, url: host + '/prenoms/', inLanguage: 'fr', isPartOf: { '@id': `${host}/#website` }, publisher: org, mainEntity: { '@type': 'ItemList', itemListElement: pages.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: host + p.meta.slug })) } }, breadcrumb(homeTrail)],
+  script: '<script src="/prenoms/prenoms.js" defer></script>',
+  body: `<main class="index-main">${trail(homeTrail)}<h1>Que veut dire son prénom ?</h1><p>Cherchez un prénom pour lire son sens, son origine et ses orthographes.</p><div class="search" hidden><label for="search">Chercher un prénom</label><input id="search" type="search" placeholder="Noor, Mohammed, نور…"><p class="search-status" aria-live="polite"></p><button type="button" class="clear-search" hidden>Effacer la recherche</button></div><nav class="letters" aria-label="Aller à une lettre">${letters.map(l => `<a href="#lettre-${l.toLowerCase()}" data-letter="${escape(l)}">${escape(l)}</a>`).join('')}</nav>${sections}</main>` });
+const output = resolve(root, 'public/prenoms');
+for (const item of readdirSync(output, { withFileTypes: true })) if (item.isDirectory()) rmSync(resolve(output, item.name), { recursive: true });
+for (const p of pages) { const dir = resolve(root, 'public', '.' + p.meta.slug); mkdirSync(dir, { recursive: true }); writeFileSync(resolve(dir, 'index.html'), namePage(p)); }
+writeFileSync(resolve(output, 'index.html'), index);
+const urls = ['/', '/confidentialite/', '/prenoms/', ...pages.map(p => p.meta.slug)];
+writeFileSync(resolve(root, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(url => `  <url><loc>${host}${url}</loc></url>`).join('\n')}\n</urlset>\n`);

@@ -34,12 +34,13 @@ synthetic verification clients kept outside the public entrypoint.
 - The optional interest list posts to the same-origin `/interest/subscribe` proxy;
   `/interest/confirm` and `/interest/unsubscribe` also proxy to Railway. The backend
   owns confirmation, unsubscribe and retention; local tests stub the request.
-  Its pages send their own CSP. The landing CSP and `/demo`/SPA rewrites remain in place.
-- `public/robots.txt` and `public/sitemap.xml` are real files (served before the SPA
-  rewrite). The sitemap lists only indexable pages on the canonical host
-  `https://www.bebebonjour.com` (the apex redirects there): `/`, `/confidentialite/` and the five `/prenoms/` pages.
-  Name-page drafts live in `content/prenoms/*.md`; run `npm run prenoms` to generate
-  `public/prenoms/`; use `node scripts/prenoms.mjs --check` to check for drift.
+  Its pages send their own CSP. The landing CSP and `/demo` rewrite remain in place;
+  unknown routes use the noindex `404.html` rather than a catch-all rewrite.
+- `public/robots.txt` points to the build-generated sitemap on `https://www.bebebonjour.com`.
+  Each `content/prenoms/*.md` file produces a name page during build and dev; the
+  generator also creates `/prenoms/`, same-gender nearby links and JSON-LD. It removes
+  obsolete generated pages. `public/llms.txt` describes the service for readers.
+  After deploying added pages, run `npm run indexnow` to notify IndexNow.
   Verses come from `content/prenoms/catalog-excerpt.json`, copied from
   `bebebonjour-app` catalog commit `82e2b6a`; Arabic quotes are taken byte-for-byte
   from the excerpt after checking the drafts against it.
@@ -104,7 +105,7 @@ npm run verify
 npm ls vite postcss esbuild
 ```
 
-The approved narrow remediation resolves exactly to Vite 6.4.3, PostCSS 8.5.26,
+The approved narrow remediation resolves exactly to Vite 6.4.6, PostCSS 8.5.26,
 and esbuild 0.25.12.
 
 ## Synthetic workflow demo

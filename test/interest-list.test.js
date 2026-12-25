@@ -18,11 +18,10 @@ test("interest block offers explicit consent and requested copy", () => {
 });
 
 test("interest routes and privacy page preserve the boundary", async () => {
-  const catchall = config.rewrites.findIndex(x => x.source === "/(.*)");
   for (const name of ["subscribe", "confirm", "unsubscribe"]) {
     const path = `/interest/${name}`;
     const index = config.rewrites.findIndex(x => x.source === path);
-    assert.ok(index >= 0 && index < catchall);
+    assert.ok(index >= 0);
     assert.equal(config.rewrites[index].destination, `https://api-production-c9013a1c.up.railway.app${path}`);
   }
   assert.equal(config.headers[0].source, "/((?!delivery(?:/|$)|announcements/|interest/).*)");

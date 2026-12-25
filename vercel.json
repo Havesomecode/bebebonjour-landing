@@ -35,6 +35,10 @@
       "destination": "https://api-production-c9013a1c.up.railway.app/delivery"
     },
     {
+      "source": "/delivery/",
+      "destination": "https://api-production-c9013a1c.up.railway.app/delivery"
+    },
+    {
       "source": "/delivery/:path*",
       "destination": "https://api-production-c9013a1c.up.railway.app/delivery/:path*"
     },
@@ -57,10 +61,6 @@
     {
       "source": "/interest/unsubscribe",
       "destination": "https://api-production-c9013a1c.up.railway.app/interest/unsubscribe"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
     }
   ]
 }

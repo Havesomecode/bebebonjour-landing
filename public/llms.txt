@@ -1,0 +1,19 @@
+# Bébé Bonjour
+
+> Un faire-part de naissance à écouter : une page au prénom du bébé, un texte et une voix de synthèse, en français ou en arabe.
+
+Les parents décrivent ce qu’ils souhaitent dire. Une personne de l’équipe lit leur demande, puis l’annonce est créée et arrive par courriel avec un lien. Deux corrections sont incluses. Le lien reste en ligne 12 mois ; la page n’apparaît pas dans les moteurs de recherche. Le prénom est révélé à la fin.
+
+Offert aux 50 premières familles, puis 10 €, payés une fois.
+
+## Pages principales
+
+- [Accueil](https://www.bebebonjour.com/) : présentation du faire-part.
+- [Commander](https://www.bebebonjour.com/delivery) : décrire votre annonce.
+- [Exemple d’Amal](https://www.bebebonjour.com/exemple/amal/) : exemple fictif d’une page.
+- [Sens des prénoms](https://www.bebebonjour.com/prenoms/) : chercher un prénom et lire son sens.
+- [Confidentialité](https://www.bebebonjour.com/confidentialite/) : utilisation des informations.
+
+## Contact
+
+contact@bebebonjour.com

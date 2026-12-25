@@ -29,3 +29,28 @@ cite { display: block; color: var(--muted); font-size: .82rem; font-style: norma
 footer { border-top: 1px solid var(--rule); padding: 2.5rem clamp(1.25rem, 4vw, 4rem); color: var(--muted); font-size: .85rem; line-height: 1.7; }
 footer .wordmark { display: inline-block; margin-bottom: 1rem; }
 footer p { margin-bottom: .5rem; }
+.breadcrumb { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 2rem; color: var(--muted); font-size: .85rem; }
+.index-main { max-width: 1120px; margin: auto; }
+.index-main > p { color: var(--muted); line-height: 1.65; }
+.search { margin: 2.5rem 0 1.5rem; max-width: 34rem; }
+.search label { display: block; margin-bottom: .5rem; font-weight: 600; }
+.search input { width: 100%; min-height: 52px; border: 1px solid var(--muted); border-radius: .5rem; background: var(--card); padding: .8rem 1rem; color: var(--ink); font: inherit; }
+.search input:focus-visible, .search button:focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; }
+.search-status { margin: .5rem 0; color: var(--muted); }
+.search button { min-height: 44px; border: 0; padding: 0; background: transparent; color: var(--forest); text-decoration: underline; font: inherit; cursor: pointer; }
+.letters { display: flex; flex-wrap: wrap; margin: 2rem 0 0 -.9rem; padding-bottom: 1rem; }
+.letters a { display: inline-flex; min-width: 44px; min-height: 44px; justify-content: center; align-items: center; border-radius: 999px; font: 400 1.25rem Newsreader, Georgia, serif; text-decoration: none; }
+.letters a:hover { background: var(--card); }
+.letter-section { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 1rem; border-top: 1px solid var(--ink); padding: 1.25rem 0 3rem; }
+.letter-section h2 { position: sticky; top: 1.25rem; align-self: start; margin: 0; color: var(--clay); font-size: 4rem; line-height: 1; scroll-margin-top: 1.25rem; }
+.letter-section ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2.5rem; list-style: none; margin: 0; padding: 0; }
+.letter-section li { margin: 0; padding: 0; border-bottom: 1px solid var(--rule); }
+.name-card { display: block; height: 100%; padding: .7rem 0 .9rem; color: var(--ink); text-decoration: none; }
+.name-card:hover .name-latin { color: var(--forest); text-decoration: underline; text-decoration-thickness: 1px; }
+.name-card-heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.name-latin { font: 400 1.65rem/1.25 Newsreader, Georgia, serif; }
+.name-arabic { color: var(--forest); font: 1.65rem/1.5 Amiri, serif; white-space: nowrap; }
+.name-meaning { display: block; color: var(--muted); font-size: .9rem; line-height: 1.45; }
+[hidden] { display: none !important; }
+@media (max-width: 900px) { .letter-section ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .index-main { padding-top: 2rem; } .letter-section { grid-template-columns: 2.5rem minmax(0, 1fr); padding: 1rem 0 2rem; } .letter-section h2 { font-size: 2.4rem; } .letter-section ul { grid-template-columns: 1fr; } }
