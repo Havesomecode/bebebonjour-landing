@@ -55,3 +55,9 @@
   document.addEventListener('keydown', event => { if (event.target.closest('button,a,input,textarea,select')) return; const state = states.find(s => s.panel === active); if (!state) return; if (!state.cover.hidden) return; let n = state.index; if (event.key === 'ArrowRight') n += active.dir === 'rtl' ? -1 : 1; else if (event.key === 'ArrowLeft') n += active.dir === 'rtl' ? 1 : -1; else if (event.key === 'Home') n = 0; else if (event.key === 'End') n = Infinity; else if (event.key === ' ' || event.key.toLowerCase() === 'k') { event.preventDefault(); state.toggle(); return; } else return; event.preventDefault(); state.paint(n, true); });
   const requested = location.hash.replace('#story-', ''); select(panels.some(p => p.dataset.languagePanel === requested) ? requested : panels[0].dataset.languagePanel);
 })();
+// The feedback button only shows once the widget that answers it has loaded.
+(() => {
+  const button = document.querySelector('[data-feedback]');
+  document.querySelector('script[data-project]').addEventListener('load', () => { button.hidden = false; });
+  button.addEventListener('click', () => window.dispatchEvent(new Event('havesome-feedback:open')));
+})();

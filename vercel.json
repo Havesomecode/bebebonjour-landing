@@ -8,7 +8,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; base-uri 'self'; connect-src 'self'; font-src 'self'; form-action 'self'; frame-ancestors 'none'; img-src 'self' data:; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'"
+          "value": "default-src 'self'; base-uri 'self'; connect-src 'self' https://havesome-feedback.havesomecode.io; font-src 'self'; form-action 'self'; frame-ancestors 'none'; frame-src https://havesome-feedback.havesomecode.io; img-src 'self' data:; object-src 'none'; script-src 'self' https://havesome-feedback.havesomecode.io; style-src 'self' 'unsafe-inline'"
         },
         {
           "key": "Permissions-Policy",

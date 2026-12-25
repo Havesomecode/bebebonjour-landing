@@ -27,7 +27,7 @@ blockquote, .message-ar { margin: 1.6rem 0; padding: clamp(1.35rem, 4vw, 2.25rem
 .verse-ar { font-size: clamp(1.8rem, 5vw, 2.5rem); line-height: 1.8; color: var(--forest); }
 .verse-fr { font-family: Newsreader, Georgia, serif; font-size: 1.35rem; line-height: 1.5; }
 cite { display: block; color: var(--muted); font-size: .82rem; font-style: normal; }
-footer { border-top: 1px solid var(--rule); padding: 2.5rem clamp(1.25rem, 4vw, 4rem); color: var(--muted); font-size: .85rem; line-height: 1.7; }
+footer { border-top: 1px solid var(--rule); padding: 2.5rem clamp(1.25rem, 4vw, 4rem) 5rem; color: var(--muted); font-size: .85rem; line-height: 1.7; }
 footer .wordmark { display: inline-block; margin-bottom: 1rem; }
 footer p { margin-bottom: .5rem; }
 .breadcrumb { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 2rem; color: var(--muted); font-size: .85rem; }

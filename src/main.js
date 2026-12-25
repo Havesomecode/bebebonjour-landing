@@ -63,6 +63,28 @@ function updateHeader() {
 updateHeader();
 window.addEventListener("scroll", updateHeader, { passive: true });
 
+// The round feedback button (widget.js, bottom right) leaves the page while it would cover the player or a button.
+// Once its form has opened it stays, so a message being written is never lost.
+let feedback, formOpened = false;
+function clearCorner() {
+  feedback ??= document.querySelector("body > script ~ div");
+  if (!feedback || formOpened || document.activeElement === feedback) return;
+  const { innerWidth, innerHeight } = window;
+  const covers = [...document.querySelectorAll(".player-card, main .button, .interest-button, #interest-email")].some((element) => {
+    const { top, right, bottom, left } = element.getBoundingClientRect();
+    return right > innerWidth - 64 && left < innerWidth - 16 && bottom > innerHeight - 64 && top < innerHeight - 16;
+  });
+  if (covers && feedback.isConnected) feedback.remove();
+  else if (!covers && !feedback.isConnected) document.body.append(feedback);
+}
+
+for (const event of ["load", "scroll", "resize"]) window.addEventListener(event, clearCorner, { passive: true });
+window.addEventListener("message", ({ origin, data }) => {
+  if (origin !== "https://havesome-feedback.havesomecode.io" || data?.type !== "havesome-feedback:ready") return;
+  formOpened = true;
+  if (feedback && !feedback.isConnected) document.body.append(feedback);
+});
+
 const listen = document.querySelector("[data-listen]");
 const audio = document.querySelector("[data-example-audio]");
 

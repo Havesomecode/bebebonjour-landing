@@ -6,10 +6,14 @@ import { delimiter, join } from "node:path";
 import { createServer } from "node:net";
 import { after, before, test } from "node:test";
 
+const feedbackOrigin = "https://havesome-feedback.havesomecode.io";
 const routes = [
-  { path: "/", title: "Bébé Bonjour" },
+  { path: "/", title: "Bébé Bonjour", feedback: true },
+  { path: "/prenoms/adam/", title: "Adam", feedback: true },
+  { path: "/guides/texte-invitation-aqiqa/", title: "aqiqa", feedback: true },
+  { path: "/confidentialite/", title: "Confidentialité" },
   { path: "/demo", title: "Démonstration synthétique" },
-  { path: "/exemple/amal/", title: "Amal" },
+  { path: "/exemple/amal/", title: "Amal", feedback: true },
   { path: "/demo/announcements/amal/fr/", title: "Amal" },
   { path: "/demo/announcements/amal/ar/", title: "Amal" },
   { path: "/demo/announcements/bayane/fr/", title: "Bayane" },
@@ -167,6 +171,13 @@ async function openTarget(url, viewport) {
   const failedRequests = [];
   const httpErrors = [];
   const requestOrigins = new Set();
+
+  // An empty stand-in for the widget: tests never contact the feedback service.
+  client.on("Fetch.requestPaused", ({ requestId }) => client.send("Fetch.fulfillRequest", {
+    requestId,
+    responseCode: 200,
+    responseHeaders: [{ name: "content-type", value: "text/javascript" }],
+  }));
   let responseCount = 0;
 
   client.on("Network.requestWillBeSent", ({ request }) => {
@@ -190,6 +201,7 @@ async function openTarget(url, viewport) {
   });
 
   await Promise.all([
+    client.send("Fetch.enable", { patterns: [{ urlPattern: `${feedbackOrigin}/*` }] }),
     client.send("Log.enable"),
     client.send("Network.enable"),
     client.send("Page.enable"),
@@ -310,7 +322,7 @@ test("all first-party routes load without same-origin HTTP or console errors", a
       assert.deepEqual(result.httpErrors, [], `${viewport.name} ${route.path} same-origin HTTP errors`);
       assert.deepEqual(result.failedRequests, [], `${viewport.name} ${route.path} failed requests`);
       assert.deepEqual(result.consoleErrors, [], `${viewport.name} ${route.path} console errors`);
-      assert.deepEqual(result.requestOrigins, [origin], `${viewport.name} ${route.path} request origins`);
+      assert.deepEqual(result.requestOrigins, route.feedback ? [origin, feedbackOrigin] : [origin], `${viewport.name} ${route.path} request origins`);
       if (route.path === "/") {
         assert.equal(
           result.layout.scrollWidth,
@@ -332,6 +344,6 @@ test("all first-party routes load without same-origin HTTP or console errors", a
   }
 
   context.diagnostic(
-    `captured ${responseCount} same-origin responses and zero HTTP, request, or console errors across 12 desktop/mobile journeys`,
+    `captured ${responseCount} same-origin responses and zero HTTP, request, or console errors across ${routes.length * viewports.length} desktop/mobile journeys`,
   );
 });

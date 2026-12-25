@@ -165,3 +165,31 @@ test("small editorial labels and focus indicators retain accessible contrast", (
   assert.match(css, /--clay:\s*#94432f/i);
   assert.match(css, /outline:\s*3px solid var\(--forest\)/);
 });
+
+test("the feedback button leaves the corner to the player, then stays once its form is open", () => {
+  const handlers = {};
+  const widget = { isConnected: true, remove() { widget.isConnected = false; } };
+  let top = 566;
+  const player = { getBoundingClientRect: () => ({ top, bottom: top + 210, left: 24, right: 366 }) };
+  const document = {
+    querySelector: (selector) => selector === "body > script ~ div" ? widget : null,
+    querySelectorAll: () => [player],
+    body: { append: (element) => { element.isConnected = true; } },
+  };
+  runInNewContext(main.replace('import "./styles.css";', ""), {
+    document,
+    window: { scrollY: 0, innerWidth: 390, innerHeight: 664, addEventListener: (event, callback) => { handlers[event] = callback; } },
+  });
+  handlers.load();
+  assert.equal(widget.isConnected, false, "the first screen of a phone shows the player there");
+  top = 300;
+  handlers.scroll();
+  assert.equal(widget.isConnected, true);
+  top = 566;
+  handlers.message({ origin: "https://example.test", data: { type: "havesome-feedback:ready" } });
+  handlers.scroll();
+  assert.equal(widget.isConnected, false, "another origin cannot pin the button");
+  handlers.message({ origin: "https://havesome-feedback.havesomecode.io", data: { type: "havesome-feedback:ready" } });
+  handlers.scroll();
+  assert.equal(widget.isConnected, true);
+});

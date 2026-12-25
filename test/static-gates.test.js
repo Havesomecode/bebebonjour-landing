@@ -14,6 +14,7 @@ const vercel = JSON.parse(
   await readFile(new URL("../vercel.json", import.meta.url), "utf8"),
 );
 
+const feedbackOrigin = "https://havesome-feedback.havesomecode.io";
 const hostedOrigin = "https://bebebonjour-fulfillment.vercel.app";
 
 test("public landing exposes no provider, operator, or hidden test controls", () => {
@@ -50,7 +51,7 @@ test("dormant hosted client remains pinned but is absent from the public bundle 
   assert.doesNotMatch(main, /VITE_[A-Z_]*TEST_ACCESS_TOKEN/);
 });
 
-test("public CSP permits first-party runtime resources only", () => {
+test("public CSP permits first-party resources and the feedback service only", () => {
   const cspHeaders = vercel.headers
     .flatMap(({ headers }) => headers)
     .filter(({ key }) => key === "Content-Security-Policy");
@@ -68,15 +69,21 @@ test("public CSP permits first-party runtime resources only", () => {
   assert.deepEqual(Object.fromEntries(directiveEntries), {
     "default-src": ["'self'"],
     "base-uri": ["'self'"],
-    "connect-src": ["'self'"],
+    "connect-src": ["'self'", feedbackOrigin],
     "font-src": ["'self'"],
     "form-action": ["'self'"],
     "frame-ancestors": ["'none'"],
+    "frame-src": [feedbackOrigin],
     "img-src": ["'self'", "data:"],
     "object-src": ["'none'"],
-    "script-src": ["'self'"],
+    "script-src": ["'self'", feedbackOrigin],
     "style-src": ["'self'", "'unsafe-inline'"],
   });
+});
+
+test("the privacy page says what the feedback button sends and stores", async () => {
+  const privacy = await readFile(new URL("../public/confidentialite/index.html", import.meta.url), "utf8");
+  for (const fact of [/l'adresse de la page/, /votre courriel et une capture de la page/, /empreinte de votre adresse IP/, /Votre navigateur retient/]) assert.match(privacy, fact);
 });
 
 test("internal operating notes keep the hosted boundary explicit", () => {

@@ -96,7 +96,7 @@ until the page is reloaded. Never place that token in an environment file,
 build command, URL, browser storage, log, or committed asset.
 
 This repository pins Vercel's `Content-Security-Policy` `connect-src` to
-`'self'` only. The dormant client above is excluded from the public entrypoint. It
+`'self'` and the feedback service (see « Feedback button »). The dormant client above is excluded from the public entrypoint. It
 does not activate a hosted endpoint, deploy, publish, send customer email, or
 permit live payment.
 
@@ -125,6 +125,22 @@ NODE_NO_WARNINGS=1 npm run demo:export -- ../bebebonjour-landing/public/demo
 
 The committed artifact keeps both `/demo/announcements/amal/fr/` and
 `/demo/announcements/bayane/fr/` reachable. `/demo` is not linked from the landing.
+
+## Feedback button
+
+`widget.js` from havesome-feedback (project `bebebonjour`; attributes in
+`feedback-loop/docs/platform.md`) lets a parent say what is missing. The tag sits in
+`index.html`, in the `shell` template of `scripts/prenoms.mjs` (names and guides) and in
+the Amal example. Never add it to `/delivery`, `/announcements/`, `/interest/` or `/demo`:
+it sends the page address, which can be a private link, and the demo contacts no service.
+
+- The CSP opens `script-src`, `connect-src` and `frame-src` to that origin only.
+  Turnstile runs inside the service's own iframe, so it needs no opening here.
+- On the home page, `src/main.js` takes the round button off the page while it would
+  cover the player or a button. The Amal example has its own text button under the
+  player (`data-launcher="none"`), so no message pops out during the story.
+- `/confidentialite/` says what the button sends and what it stores in the browser
+  (`localStorage`, `havesome-feedback:prompt:bebebonjour`). Update it with the widget.
 
 ## Fonts
 

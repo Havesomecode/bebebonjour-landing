@@ -92,6 +92,7 @@ function shell({ title, description, path, type, graph, body, footer = '', scrip
     <p>© 2026 Bébé Bonjour · <a href="/confidentialite/">Confidentialité</a></p>
     ${footer}
   </footer>
+  <script src="https://havesome-feedback.havesomecode.io/widget.js" data-project="bebebonjour" data-color="#2f5443" defer></script>
 </body>
 </html>
 `;
