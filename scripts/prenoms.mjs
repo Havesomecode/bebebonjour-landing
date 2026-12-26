@@ -78,6 +78,7 @@ function shell({ title, description, path, type, graph, body, footer = '', scrip
   <link rel="stylesheet" href="/prenoms/prenoms.css">
   <script type="application/ld+json">${json({ '@context': 'https://schema.org', '@graph': graph })}</script>
   ${script}
+  <script type="module" src="https://frictions.havesomecode.io/f.js?p=bebebonjour"></script>
 </head>
 <body>
   <header class="site-header">

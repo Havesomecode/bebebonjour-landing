@@ -96,7 +96,8 @@ until the page is reloaded. Never place that token in an environment file,
 build command, URL, browser storage, log, or committed asset.
 
 This repository pins Vercel's `Content-Security-Policy` `connect-src` to
-`'self'` and the feedback service (see « Feedback button »). The dormant client above is excluded from the public entrypoint. It
+`'self'`, the feedback service (see « Feedback button ») and the breakdown sensor
+(see « Breakdown sensor »). The dormant client above is excluded from the public entrypoint. It
 does not activate a hosted endpoint, deploy, publish, send customer email, or
 permit live payment.
 
@@ -134,13 +135,29 @@ The committed artifact keeps both `/demo/announcements/amal/fr/` and
 the Amal example. Never add it to `/delivery`, `/announcements/`, `/interest/` or `/demo`:
 it sends the page address, which can be a private link, and the demo contacts no service.
 
-- The CSP opens `script-src`, `connect-src` and `frame-src` to that origin only.
+- The CSP opens `script-src`, `connect-src` and `frame-src` to that origin.
   Turnstile runs inside the service's own iframe, so it needs no opening here.
 - On the home page, `src/main.js` takes the round button off the page while it would
   cover the player or a button. The Amal example has its own text button under the
   player (`data-launcher="none"`), so no message pops out during the story.
 - `/confidentialite/` says what the button sends and what it stores in the browser
   (`localStorage`, `havesome-feedback:prompt:bebebonjour`). Update it with the widget.
+
+## Breakdown sensor
+
+`f.js` from hermes-signals (product `bebebonjour`; contract in
+`hermes-signals/docs/collecteur.md`) reports JavaScript errors, failed requests and
+missing pages. It sends only values from a fixed list (page pattern, error type), with no
+cookie or browser storage. The tag sits in `index.html`, in the `shell` template of
+`scripts/prenoms.mjs` and in `public/404.html`. Never add it to `/demo`, which contacts
+no service.
+
+- The CSP opens `script-src` and `connect-src` to its origin.
+- `src/main.js` reports `step` / `inscription` when the mailing-list signup fails on the
+  server or the network, not when the address is refused or the hourly limit is reached.
+- A new page pattern or label must first be added to `rules` in hermes-signals; otherwise
+  it arrives as « autre ».
+- `/confidentialite/` says what it sends and where it runs. Update it with the tag.
 
 ## Fonts
 

@@ -20,6 +20,7 @@ if (interestForm && interestSuccess) {
     consent.removeAttribute("aria-invalid");
     const showError = (kind) => {
       error.textContent = messages[kind];
+      if (kind === "server") window.friction?.("step", "inscription");
       if (kind === "email" || kind === "consent") {
         const field = kind === "email" ? email : consent;
         field.setAttribute("aria-invalid", "true");

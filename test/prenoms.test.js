@@ -48,7 +48,7 @@ test('generator discovers pages, preserves verses and removes stale pages', t =>
   for (const slug of ['adam', 'mohamed', 'inaya', 'noor', 'lina', 'zabriel']) {
     const html = read(`public/prenoms/${slug}/index.html`);
     const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)];
-    assert.equal(scripts.length, 2); assert.match(scripts[1][0], /havesome-feedback\.havesomecode\.io\/widget\.js" data-project="bebebonjour"/); const graph = JSON.parse(scripts[0][1])['@graph'];
+    assert.equal(scripts.length, 3); assert.match(scripts[1][0], /type="module" src="https:\/\/frictions\.havesomecode\.io\/f\.js\?p=bebebonjour"/); assert.match(scripts[2][0], /havesome-feedback\.havesomecode\.io\/widget\.js" data-project="bebebonjour"/); const graph = JSON.parse(scripts[0][1])['@graph'];
     assert.equal(graph[0]['@type'], 'Article'); assert.equal(graph[1]['@type'], 'BreadcrumbList');
     assert.equal(graph[1].itemListElement.at(-1).item, `https://www.bebebonjour.com/prenoms/${slug}/`);
     assert.match(html, /aria-label="Fil d’Ariane"/);

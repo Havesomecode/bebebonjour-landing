@@ -15,6 +15,7 @@ const vercel = JSON.parse(
 );
 
 const feedbackOrigin = "https://havesome-feedback.havesomecode.io";
+const sensorOrigin = "https://frictions.havesomecode.io";
 const hostedOrigin = "https://bebebonjour-fulfillment.vercel.app";
 
 test("public landing exposes no provider, operator, or hidden test controls", () => {
@@ -51,7 +52,7 @@ test("dormant hosted client remains pinned but is absent from the public bundle 
   assert.doesNotMatch(main, /VITE_[A-Z_]*TEST_ACCESS_TOKEN/);
 });
 
-test("public CSP permits first-party resources and the feedback service only", () => {
+test("public CSP permits first-party resources, the feedback service and the breakdown sensor only", () => {
   const cspHeaders = vercel.headers
     .flatMap(({ headers }) => headers)
     .filter(({ key }) => key === "Content-Security-Policy");
@@ -69,14 +70,14 @@ test("public CSP permits first-party resources and the feedback service only", (
   assert.deepEqual(Object.fromEntries(directiveEntries), {
     "default-src": ["'self'"],
     "base-uri": ["'self'"],
-    "connect-src": ["'self'", feedbackOrigin],
+    "connect-src": ["'self'", feedbackOrigin, sensorOrigin],
     "font-src": ["'self'"],
     "form-action": ["'self'"],
     "frame-ancestors": ["'none'"],
     "frame-src": [feedbackOrigin],
     "img-src": ["'self'", "data:"],
     "object-src": ["'none'"],
-    "script-src": ["'self'", feedbackOrigin],
+    "script-src": ["'self'", feedbackOrigin, sensorOrigin],
     "style-src": ["'self'", "'unsafe-inline'"],
   });
 });
@@ -84,6 +85,16 @@ test("public CSP permits first-party resources and the feedback service only", (
 test("the privacy page says what the feedback button sends and stores", async () => {
   const privacy = await readFile(new URL("../public/confidentialite/index.html", import.meta.url), "utf8");
   for (const fact of [/l'adresse de la page/, /votre courriel et une capture de la page/, /empreinte de votre adresse IP/, /Votre navigateur retient/]) assert.match(privacy, fact);
+});
+
+test("the breakdown sensor is on the home and error pages, and the privacy page explains it", async () => {
+  const tag = `<script type="module" src="${sensorOrigin}/f.js?p=bebebonjour"></script>`;
+  const [notFound, demo, privacy] = await Promise.all(["../public/404.html", "../demo.html", "../public/confidentialite/index.html"]
+    .map((path) => readFile(new URL(path, import.meta.url), "utf8")));
+  for (const page of [html, notFound]) assert.ok(page.includes(tag));
+  assert.ok(!demo.includes(sensorOrigin));
+  assert.match(privacy, /le type d'erreur[^.]*le modèle de la page/);
+  assert.match(privacy, /Les annonces des familles n'en ont pas\./);
 });
 
 test("internal operating notes keep the hosted boundary explicit", () => {

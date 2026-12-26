@@ -7,10 +7,11 @@ import { createServer } from "node:net";
 import { after, before, test } from "node:test";
 
 const feedbackOrigin = "https://havesome-feedback.havesomecode.io";
+const sensorOrigin = "https://frictions.havesomecode.io";
 const routes = [
-  { path: "/", title: "Bébé Bonjour", feedback: true },
-  { path: "/prenoms/adam/", title: "Adam", feedback: true },
-  { path: "/guides/texte-invitation-aqiqa/", title: "aqiqa", feedback: true },
+  { path: "/", title: "Bébé Bonjour", feedback: true, sensor: true },
+  { path: "/prenoms/adam/", title: "Adam", feedback: true, sensor: true },
+  { path: "/guides/texte-invitation-aqiqa/", title: "aqiqa", feedback: true, sensor: true },
   { path: "/confidentialite/", title: "Confidentialité" },
   { path: "/demo", title: "Démonstration synthétique" },
   { path: "/exemple/amal/", title: "Amal", feedback: true },
@@ -172,11 +173,11 @@ async function openTarget(url, viewport) {
   const httpErrors = [];
   const requestOrigins = new Set();
 
-  // An empty stand-in for the widget: tests never contact the feedback service.
+  // Empty stand-ins: tests never contact the feedback service or the breakdown sensor.
   client.on("Fetch.requestPaused", ({ requestId }) => client.send("Fetch.fulfillRequest", {
     requestId,
     responseCode: 200,
-    responseHeaders: [{ name: "content-type", value: "text/javascript" }],
+    responseHeaders: [{ name: "content-type", value: "text/javascript" }, { name: "access-control-allow-origin", value: "*" }],
   }));
   let responseCount = 0;
 
@@ -201,7 +202,7 @@ async function openTarget(url, viewport) {
   });
 
   await Promise.all([
-    client.send("Fetch.enable", { patterns: [{ urlPattern: `${feedbackOrigin}/*` }] }),
+    client.send("Fetch.enable", { patterns: [feedbackOrigin, sensorOrigin].map((service) => ({ urlPattern: `${service}/*` })) }),
     client.send("Log.enable"),
     client.send("Network.enable"),
     client.send("Page.enable"),
@@ -322,7 +323,7 @@ test("all first-party routes load without same-origin HTTP or console errors", a
       assert.deepEqual(result.httpErrors, [], `${viewport.name} ${route.path} same-origin HTTP errors`);
       assert.deepEqual(result.failedRequests, [], `${viewport.name} ${route.path} failed requests`);
       assert.deepEqual(result.consoleErrors, [], `${viewport.name} ${route.path} console errors`);
-      assert.deepEqual(result.requestOrigins, route.feedback ? [origin, feedbackOrigin] : [origin], `${viewport.name} ${route.path} request origins`);
+      assert.deepEqual(result.requestOrigins.sort(), [origin, ...(route.sensor ? [sensorOrigin] : []), ...(route.feedback ? [feedbackOrigin] : [])].sort(), `${viewport.name} ${route.path} request origins`);
       if (route.path === "/") {
         assert.equal(
           result.layout.scrollWidth,

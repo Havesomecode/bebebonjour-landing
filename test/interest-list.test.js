@@ -32,21 +32,22 @@ test("interest routes and privacy page preserve the boundary", async () => {
 });
 
 test("submission exposes validation and response failures and unlocks retries", async () => {
-  for (const [response, expected] of [
+  for (const [response, expected, reported = []] of [
     [{ status: 400, body: { error: "email" } }, "Cette adresse ne semble pas complète."],
     [{ status: 400, body: { error: "consent" } }, "Cochez la case pour que nous puissions vous écrire."],
     [{ status: 429 }, "Trop de demandes. Réessayez dans une heure."],
-    [{ status: 500, body: {} }, "Votre demande n'a pas pu être enregistrée. Réessayez dans un moment."],
-    [null, "Votre demande n'a pas pu être enregistrée. Réessayez dans un moment."],
+    [{ status: 500, body: {} }, "Votre demande n'a pas pu être enregistrée. Réessayez dans un moment.", ["step inscription"]],
+    [null, "Votre demande n'a pas pu être enregistrée. Réessayez dans un moment.", ["step inscription"]],
   ]) {
-    const handlers = {}, error = { textContent: "" }, button = { disabled: false };
+    const handlers = {}, sent = [], error = { textContent: "" }, button = { disabled: false };
     const field = (extra) => ({ setAttribute(){}, removeAttribute(){}, focus(){}, ...extra });
     const email = field({value: "a@example.test", validity: {valid: true}});
     const form = { elements: {email, consent: field({checked: true}), website: {value: "trap"}}, querySelector: s => s === '[data-interest-error]' ? error : button, addEventListener: (e, f) => {handlers[e] = f;} };
     const document = {querySelector: s => s === '[data-interest-form]' ? form : s === '[data-interest-success]' ? {} : null};
-    runInNewContext(main.replace('import "./styles.css";', ''), {document, window: {scrollY: 0, addEventListener(){}}, fetch: async () => {if (!response) throw Error('offline'); return {status: response.status, json: async () => response.body};}});
+    runInNewContext(main.replace('import "./styles.css";', ''), {document, window: {scrollY: 0, addEventListener(){}, friction: (...args) => sent.push(args.join(' '))}, fetch: async () => {if (!response) throw Error('offline'); return {status: response.status, json: async () => response.body};}});
     await handlers.submit({preventDefault(){}});
     assert.equal(error.textContent, expected); assert.equal(button.disabled, false);
+    assert.deepEqual(sent, reported);
     email.value = ''; await handlers.submit({preventDefault(){}});
     assert.equal(error.textContent, "Cette adresse ne semble pas complète.");
   }
