@@ -166,5 +166,11 @@ Newsreader and Instrument Sans (OFL) are self-hosted in `public/fonts/`. The pro
 
 ## Deployment
 
-Pushing `master` deploys production on Vercel (`bebebonjour.com`). Check the
-live page on desktop and mobile after each push.
+A push deploys nothing (`git.deploymentEnabled` in `vercel.json`). This page goes online with the API,
+when Zacaria publishes from Pilotage. After a merge into `master`:
+
+1. Put the new `master` commit in `landing` of `bebebonjour-app/pilotage.json` and merge that.
+2. Run the preview and check https://bebebonjour-apercu.vercel.app on desktop and mobile
+   (`bebebonjour-app/LIVE_SETUP.md`, Deployment). There, `/delivery` uses the staging API.
+
+`/version.txt` names the commit of `bebebonjour-app` online. It is written during deployment.

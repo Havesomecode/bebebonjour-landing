@@ -139,6 +139,10 @@ test("metadata, error page and machine-readable service facts stay public and co
   assert.ok(!vercel.rewrites.some(r => r.source === '/(.*)'));
 });
 
+test("a push deploys nothing: the page goes online from Pilotage with the API", () => {
+  assert.equal(vercel.git.deploymentEnabled, false);
+});
+
 test("landing CSP does not apply to the proxied delivery pages, which send their own", () => {
   const source = new RegExp(`^${vercel.headers[0].source.replace(/^\//, "/")}$`);
   for (const path of ["/", "/demo", "/anything"]) assert.match(path, source);
