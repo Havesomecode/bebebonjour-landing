@@ -87,6 +87,11 @@ test("the privacy page says what the feedback button sends and stores", async ()
   for (const fact of [/l'adresse de la page/, /votre courriel et une capture de la page/, /empreinte de votre adresse IP/, /Votre navigateur retient/]) assert.match(privacy, fact);
 });
 
+test("the privacy page covers relatives' messages: voice, retention, deletion", async () => {
+  const privacy = await readFile(new URL("../public/confidentialite/index.html", import.meta.url), "utf8");
+  for (const fact of [/message vocal de 30 secondes/, /effacé au bout de 12 mois/, /tous ses messages et tous ses enregistrements disparaissent/, /vous voulez le faire effacer/]) assert.match(privacy, fact);
+});
+
 test("the breakdown sensor is on the home and error pages, and the privacy page explains it", async () => {
   const tag = `<script type="module" src="${sensorOrigin}/f.js?p=bebebonjour"></script>`;
   const [notFound, demo, privacy] = await Promise.all(["../public/404.html", "../demo.html", "../public/confidentialite/index.html"]
