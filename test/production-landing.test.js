@@ -48,7 +48,7 @@ test("launch offer: offered to the first 50 families, then 10 €, no 39 € and
   const steps = [...html.matchAll(/<h3>([^<]+)<\/h3>/g)].map(([, title]) => title);
   assert.deepEqual(steps, [
     "Vous décrivez",
-    "Nous lisons votre demande",
+    "Nous lisons ce que vous écrivez",
     "Nous créons votre annonce",
     "Votre annonce arrive",
   ]);
