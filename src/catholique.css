@@ -1,0 +1,287 @@
+/* /catholique: the light of a stained-glass window on a morning wall.
+   Layout classes come from styles.css. Motion here keeps playing under reduced motion (owner decision). */
+:root {
+  --paper: #f4eee0;
+  --card: #fffaef;
+  --ivory: #fffaef;
+  --white-wash: #fffaef;
+  --sage: #e9dfc6;
+  --ink: #17265a;
+  --muted: #464f74;
+  --ink-soft: #464f74;
+  --forest: #213b8c;
+  --forest-deep: #162a69;
+  --clay: #6f4e0c;
+  --gold: #a98532;
+  --line: #837960;
+  --rule: #dccfae;
+  background: var(--paper) url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAJElEQVR42mPoKbARg2IGKCaJz0ANAyjCVDFgNAxGw2A0DGwYAHU5PZB1q7zdAAAAAElFTkSuQmCC");
+  image-rendering: pixelated;
+}
+
+/* The wall light sits behind everything, so the body must not paint over it. */
+body.vitrail { background: none; }
+
+.vitrail .skip-link, .vitrail .site-header .wordmark, .vitrail .site-header nav > a { display: inline-flex; min-height: 44px; align-items: center; }
+.vitrail .site-header nav > a.button { justify-content: center; }
+.vitrail :focus-visible { outline: 3px solid var(--forest); outline-offset: 4px; }
+.vitrail .site-header { background: rgba(244, 238, 224, 0.95); }
+.vitrail .wordmark span { margin-right: 0.28em; color: var(--forest); }
+@media (max-width: 620px) { .vitrail .site-header nav > a:not(.button) { display: none; } }
+.vitrail .button { border-radius: 999px; padding-inline: 1.5rem; }
+.vitrail .button-small { padding-inline: 1.15rem; }
+.vitrail .site-header { gap: 1rem; }
+
+.vitrail .eyebrow { display: flex; gap: 0.6rem; color: var(--clay); letter-spacing: 0.1em; line-height: 1.6; }
+.vitrail .eyebrow::before {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  margin-top: 0.38em;
+  background: var(--gold);
+  content: "";
+  transform: rotate(45deg);
+}
+
+/* Hero: words on the wall, the window beside them, the voice under the words. */
+.vitrail .hero {
+  position: relative;
+  min-height: calc(100svh - 76px);
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "copy window" "listen window";
+  align-content: center;
+  align-items: start;
+  gap: 1.25rem clamp(2.5rem, 7vw, 7rem);
+  padding: 2.75rem clamp(1.25rem, 5vw, 4rem) 2.5rem;
+}
+.vitrail .hero-copy { grid-area: copy; align-self: end; max-width: 640px; }
+.vitrail .listen-block { grid-area: listen; min-width: 0; max-width: 560px; }
+.vitrail h1 { margin-bottom: 1.1rem; font-size: clamp(2.9rem, 5.4vw, 4.5rem); font-weight: 300; line-height: 1.04; }
+.vitrail h1 em { display: block; color: var(--forest); font-style: italic; }
+.vitrail .hero-intro { margin-bottom: 1.4rem; font-size: 1.02rem; }
+.vitrail .conditions { margin-top: 0.9rem; }
+
+.sibling-link {
+  position: absolute;
+  top: 0.25rem;
+  right: clamp(1.25rem, 5vw, 4rem);
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+/* The window. */
+.window {
+  position: relative;
+  grid-area: window;
+  align-self: center;
+  width: clamp(320px, calc((100svh - 140px) * 440 / 690), 470px);
+  aspect-ratio: 440 / 690;
+  isolation: isolate;
+}
+.vitrail-svg { display: block; width: 100%; height: 100%; }
+.vitrail-name { fill: #17265a; font-family: var(--serif); font-size: 46px; font-style: italic; }
+[data-pane] { transition: opacity 2.4s ease; }
+.vitrail-svg .unlit { opacity: 0.12; }
+.vitrail-svg .unlit .vitrail-name { opacity: 0; }
+
+.glint, .halo, .motes { position: absolute; pointer-events: none; }
+.glint { inset: 0; overflow: hidden; clip-path: url(#vitrail-clip); }
+.glint i {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 70%;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 246, 214, 0.26) 50%, transparent 80%);
+  animation: glint 14s ease-in-out infinite;
+  will-change: transform;
+}
+.halo {
+  top: 21.4%;
+  left: 50%;
+  width: 52%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 231, 158, 0.7), rgba(255, 214, 120, 0.22) 55%, transparent);
+  opacity: 0.45;
+  translate: -50% -50%;
+  animation: breathe 8s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+.window::after {
+  position: absolute;
+  inset: 78% 0 -6%;
+  background: radial-gradient(closest-side, rgba(255, 226, 140, 0.26), transparent);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 3s ease;
+}
+.revealed .window::after { opacity: 1; }
+
+.motes { inset: 8% -4% 4% -14%; }
+.motes i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff3c4;
+  box-shadow: 0 0 6px 2px rgba(214, 170, 70, 0.45);
+  opacity: 0;
+  animation: mote 13s linear infinite;
+}
+.motes i:nth-child(1) { top: 62%; left: 4%; }
+.motes i:nth-child(2) { top: 80%; left: 14%; animation-delay: -3s; animation-duration: 17s; }
+.motes i:nth-child(3) { top: 44%; left: 9%; animation-delay: -8s; width: 3px; height: 3px; }
+.motes i:nth-child(4) { top: 90%; left: 46%; animation-delay: -5s; animation-duration: 19s; }
+.motes i:nth-child(5) { top: 35%; left: 90%; animation-delay: -11s; width: 4px; height: 4px; }
+.motes i:nth-child(6) { top: 71%; left: 93%; animation-delay: -2s; animation-duration: 16s; }
+.motes i:nth-child(7) { top: 55%; left: 30%; animation-delay: -9s; width: 3px; height: 3px; }
+
+/* The light the window throws across the wall. Alphas stay low: text must keep AA over any of it. */
+.wall-light { position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+.cast {
+  position: absolute;
+  top: 4vh;
+  left: 4vw;
+  width: min(760px, 108vw);
+  height: 104vh;
+  animation: drift 40s ease-in-out infinite alternate;
+  will-change: transform;
+}
+/* The window again, lying on the plaster: one soft pane of colour per group of glass. */
+.cast i { position: absolute; border-radius: 6px; }
+.cast .cast-sun {
+  top: 8%;
+  left: 15%;
+  width: 66%;
+  height: 80%;
+  border-radius: 50% 50% 6px 6px / 30% 30% 6px 6px;
+  background: rgba(255, 253, 244, 0.7);
+  box-shadow: 0 0 56px 30px rgba(255, 253, 244, 0.6);
+}
+.cast i[data-pane] {
+  background: rgba(var(--c), var(--a));
+  box-shadow: 0 0 22px 7px rgba(var(--c), var(--a));
+  transition-duration: 3s;
+}
+.cast i.unlit { opacity: 0; }
+.cast i[data-pane="1"] { --c: 238, 190, 62; --a: 0.2; top: 11%; left: 19%; width: 58%; height: 17%; border-radius: 50% 50% 6px 6px / 100% 100% 6px 6px; }
+.cast i[data-pane="2"] { --c: 82, 128, 214; --a: 0.15; top: 32%; left: 19%; width: 27%; height: 16%; }
+.cast i[data-pane="3"] { --c: 212, 98, 128; --a: 0.13; top: 32%; left: 50%; width: 27%; height: 16%; }
+.cast i[data-pane="4"] { --c: 72, 148, 92; --a: 0.13; top: 52%; left: 19%; width: 27%; height: 16%; }
+.cast i[data-pane="5"] { --c: 56, 90, 184; --a: 0.14; top: 52%; left: 50%; width: 27%; height: 16%; }
+.cast i[data-pane="6"] { --c: 232, 178, 52; --a: 0.18; top: 73%; left: 19%; width: 58%; height: 10%; }
+
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) rotate(13deg) skewX(-16deg); }
+  to { transform: translate3d(9vw, 4vh, 0) rotate(17deg) skewX(-23deg); }
+}
+@keyframes glint {
+  0% { transform: translateX(-120%) skewX(-14deg); }
+  65%, 100% { transform: translateX(230%) skewX(-14deg); }
+}
+@keyframes breathe {
+  from { opacity: 0.25; transform: scale(0.9); }
+  to { opacity: 0.6; transform: scale(1.08); }
+}
+@keyframes mote {
+  0% { opacity: 0; transform: translate3d(0, 0, 0); }
+  20%, 70% { opacity: 0.85; }
+  100% { opacity: 0; transform: translate3d(26px, -96px, 0); }
+}
+
+/* Voice. */
+.vitrail .player-card {
+  margin-top: 0;
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  background: rgba(255, 250, 239, 0.94);
+  box-shadow: 0 18px 40px -28px rgba(23, 38, 90, 0.5);
+}
+.vitrail .chapter-bars [data-chapter-bar] { background: var(--gold); }
+.vitrail .chapter-phrase { min-height: 3.9em; font-size: 1.2rem; }
+.vitrail .listen-icon { background: var(--forest); }
+.example-note { margin: 0.6rem 0 0; color: var(--ink-soft); font-size: 0.82rem; line-height: 1.55; }
+/* Inline padding makes the 44px target without opening a gap between the lines. */
+.example-note a { padding: 14px 0; color: var(--forest); font-weight: 700; }
+.transcript { margin: 1rem 0 0; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.6; }
+/* Read by screen readers and search engines; shown as it is when there is no script to play it. */
+@media (scripting: enabled) {
+  .transcript { position: absolute; width: 1px; height: 1px; overflow: hidden; margin: 0; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* Below the fold. */
+.vitrail .offer, .vitrail .questions, .vitrail .interest { border-top-color: var(--rule); }
+.vitrail .offer-card {
+  padding-top: 3rem;
+  border: 1px solid var(--gold);
+  border-radius: 50% 50% 20px 20px / 150px 150px 20px 20px;
+  background: var(--card);
+  box-shadow: 0 0 0 7px rgba(255, 250, 239, 0.75), 0 0 0 8px var(--rule);
+}
+.vitrail .price-line { flex-direction: column; align-items: center; gap: 0; text-align: center; }
+.vitrail .price-line::before, .vitrail .closing::before {
+  width: 30px;
+  height: 30px;
+  background: var(--gold);
+  clip-path: polygon(50% 0, 59% 29%, 85% 15%, 71% 41%, 100% 50%, 71% 59%, 85% 85%, 59% 71%, 50% 100%, 41% 71%, 15% 85%, 29% 59%, 0 50%, 29% 41%, 15% 15%, 41% 29%);
+  content: "";
+}
+.vitrail .offer-free { text-align: center; }
+.vitrail .offer-card li::before { content: "◆"; color: var(--gold); font-size: 0.6rem; line-height: 2.4; }
+.vitrail .offer-note { text-align: center; }
+
+.vitrail .steps > li > span {
+  display: grid;
+  width: 40px;
+  height: 56px;
+  place-items: center;
+  border: 1px solid var(--gold);
+  border-radius: 20px 20px 4px 4px;
+  background: var(--card);
+}
+.vitrail .steps li { align-items: start; }
+
+.vitrail .closing {
+  border: 0;
+  background: #1a2a66 url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAJUlEQVR42mOYtuq1CBQzQDFJfAZqGEARpooBo2EwGgajYfCaAQDYzTAfHEhiKQAAAABJRU5ErkJggg==");
+  color: #fffaef;
+}
+.vitrail .closing::before { display: block; margin: 0 auto 1.5rem; background: #e2b54a; }
+.vitrail .closing .button { border-color: #fffaef; background: #fffaef; color: #17265a; }
+.vitrail .closing :focus-visible { outline-color: #fffaef; }
+
+.vitrail footer { grid-template-columns: auto 1fr auto auto; }
+.vitrail footer p:last-child { text-align: right; }
+.vitrail footer a { display: inline-flex; min-height: 44px; align-items: center; }
+.vitrail .interest-note a { display: inline; min-height: 0; }
+
+@media (max-width: 860px) {
+  .vitrail .hero {
+    min-height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "window" "listen";
+    gap: 1.75rem;
+    padding-top: 3.5rem;
+  }
+  .vitrail .listen-block { width: 100%; justify-self: center; }
+  .window { justify-self: center; width: min(100%, 440px, max(260px, calc((100svh - 345px) * 440 / 690))); }
+  .vitrail .chapter-phrase { min-height: 5.2em; }
+  .vitrail .hero { row-gap: 1rem; }
+  .cast { left: -10vw; }
+  .vitrail footer { grid-template-columns: 1fr; gap: 0.5rem; }
+  .vitrail footer p:last-child { text-align: center; }
+}
+
+@media (max-width: 620px) {
+  .vitrail h1 { font-size: clamp(2.6rem, 12vw, 3.4rem); }
+  .vitrail .player-card { padding: 1rem; }
+  .vitrail .chapter-heading { margin-top: 0.8rem; }
+  .vitrail .chapter-phrase { min-height: 6.5em; margin: 0.5rem 0; font-size: 1.1rem; }
+}

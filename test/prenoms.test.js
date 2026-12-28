@@ -42,6 +42,8 @@ test('generator discovers pages, preserves verses and removes stale pages', t =>
   let result = run(); assert.equal(result.status, 0, result.stderr);
   const read = p => readFileSync(join(dir, p), 'utf8');
   const index = read('public/prenoms/index.html'), sitemap = read('public/sitemap.xml');
+  assert.match(sitemap, /<loc>https:\/\/www\.bebebonjour\.com\/catholique<\/loc>/);
+  assert.match(index, /class="button" href="\/delivery\?annonce=musulmane">Commander<\/a>/);
   assert.match(index, /href="\/prenoms\/zabriel\/"/); assert.match(index, /un &lt;sens&gt; &quot;cité&quot;/);
   assert.match(sitemap, /<loc>https:\/\/www\.bebebonjour\.com\/prenoms\/zabriel\/<\/loc>/);
   assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].slice(0, 3).map(x => x[1]), ['https://www.bebebonjour.com/', 'https://www.bebebonjour.com/confidentialite/', 'https://www.bebebonjour.com/prenoms/']);

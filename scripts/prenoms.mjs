@@ -83,7 +83,7 @@ function shell({ title, description, path, type, graph, body, footer = '', scrip
 <body>
   <header class="site-header">
     <a class="wordmark" href="/" aria-label="Bébé Bonjour, accueil"><span>Bébé</span> Bonjour</a>
-    <a class="button" href="/delivery">Commander</a>
+    <a class="button" href="/delivery?annonce=musulmane">Commander</a>
   </header>
   ${body}
   <footer>
@@ -170,5 +170,5 @@ const output = resolve(root, 'public/prenoms'), guideOutput = resolve(root, 'pub
 for (const item of readdirSync(output, { withFileTypes: true })) if (item.isDirectory()) rmSync(resolve(output, item.name), { recursive: true });
 rmSync(guideOutput, { recursive: true, force: true });
 for (const [path, html] of rendered) { const dir = resolve(root, 'public', '.' + path); mkdirSync(dir, { recursive: true }); writeFileSync(resolve(dir, 'index.html'), html); }
-const urls = ['/', '/confidentialite/', '/prenoms/', ...pages.map(p => p.meta.slug), '/guides/', ...guides.map(p => p.meta.slug)];
+const urls = ['/', '/confidentialite/', '/prenoms/', ...pages.map(p => p.meta.slug), '/guides/', ...guides.map(p => p.meta.slug), '/catholique'];
 writeFileSync(resolve(root, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(url => `  <url><loc>${host}${url}</loc></url>`).join('\n')}\n</urlset>\n`);

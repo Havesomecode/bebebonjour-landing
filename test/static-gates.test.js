@@ -4,7 +4,9 @@ import test from "node:test";
 
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const css = await readFile(new URL("../src/styles.css", import.meta.url), "utf8");
-const main = await readFile(new URL("../src/main.js", import.meta.url), "utf8");
+// The home script: the shared module plus Amal's lines, joined for source assertions and the VM.
+const main = (await Promise.all(["../src/shared.js", "../src/main.js"].map((path) => readFile(new URL(path, import.meta.url), "utf8"))))
+  .join("\n").replace(/^(import .*\n|export )/gm, "");
 const fulfillmentClient = await readFile(
   new URL("../src/fulfillment-client.js", import.meta.url),
   "utf8",
@@ -23,7 +25,7 @@ test("public landing exposes no provider, operator, or hidden test controls", ()
   assert.doesNotMatch(main, /createFulfillmentClient|window\.prompt|sessionStorage/i);
   assert.doesNotMatch(css, /https?:\/\//i);
   assert.doesNotMatch(html, /tally\.so/i);
-  assert.equal([...html.matchAll(/href="\/delivery"/g)].length, 4);
+  assert.equal([...html.matchAll(/href="\/delivery\?annonce=musulmane"/g)].length, 4);
 });
 
 test("the Amal example is a static, non-indexed copy with no private capability", async () => {

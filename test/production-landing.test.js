@@ -5,7 +5,9 @@ import { runInNewContext } from "node:vm";
 
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const css = await readFile(new URL("../src/styles.css", import.meta.url), "utf8");
-const main = await readFile(new URL("../src/main.js", import.meta.url), "utf8");
+// The home script: the shared module plus Amal's lines, joined for source assertions and the VM.
+const main = (await Promise.all(["../src/shared.js", "../src/main.js"].map((path) => readFile(new URL(path, import.meta.url), "utf8"))))
+  .join("\n").replace(/^(import .*\n|export )/gm, "");
 
 const publicSurface = `${html}\n${main}`;
 
@@ -26,7 +28,7 @@ test("public landing speaks as a finished service rather than a test harness", (
 });
 
 test("public landing has one real intake path and a listenable real example", () => {
-  const intakeLinks = [...html.matchAll(/<a\b[^>]*href="\/delivery"[^>]*>[\s\S]*?<\/a>/g)];
+  const intakeLinks = [...html.matchAll(/<a\b[^>]*href="\/delivery\?annonce=musulmane"[^>]*>[\s\S]*?<\/a>/g)];
   assert.equal(intakeLinks.length, 4, "all four public CTAs must share the intake path");
   for (const [link] of intakeLinks) assert.doesNotMatch(link, /target=/);
   assert.doesNotMatch(publicSurface, /tally\.so/i);

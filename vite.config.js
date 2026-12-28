@@ -10,6 +10,7 @@ export default defineConfig({
       input: {
         index: resolve(__dirname, "index.html"),
         demo: resolve(__dirname, "demo.html"),
+        catholique: resolve(__dirname, "catholique/index.html"),
       },
     },
   },

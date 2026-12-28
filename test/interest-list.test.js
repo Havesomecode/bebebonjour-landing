@@ -4,7 +4,9 @@ import test from "node:test";
 import { runInNewContext } from "node:vm";
 
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-const main = await readFile(new URL("../src/main.js", import.meta.url), "utf8");
+// The home script: the shared module plus Amal's lines, joined for source assertions and the VM.
+const main = (await Promise.all(["../src/shared.js", "../src/main.js"].map((path) => readFile(new URL(path, import.meta.url), "utf8"))))
+  .join("\n").replace(/^(import .*\n|export )/gm, "");
 const config = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
 const privacyText = "Si vous laissez votre courriel pour être prévenu·e des nouveautés, nous enregistrons votre adresse, la date de votre demande et de votre confirmation, et le texte que vous avez accepté. Ces données servent uniquement à vous écrire sur Bébé Bonjour. Elles ne sont ni vendues ni mélangées avec votre commande. Une adresse non confirmée sous 7 jours est supprimée. Vous vous désinscrivez par le lien présent dans chaque courriel, ou en écrivant à contact@bebebonjour.com. Sur simple demande à la même adresse, nous effaçons vos données.";
 

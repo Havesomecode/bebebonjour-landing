@@ -10,6 +10,7 @@ const feedbackOrigin = "https://havesome-feedback.havesomecode.io";
 const sensorOrigin = "https://frictions.havesomecode.io";
 const routes = [
   { path: "/", title: "Bébé Bonjour", feedback: true, sensor: true },
+  { path: "/catholique/", title: "catholique", sensor: true },
   { path: "/prenoms/adam/", title: "Adam", feedback: true, sensor: true },
   { path: "/guides/texte-invitation-aqiqa/", title: "aqiqa", feedback: true, sensor: true },
   { path: "/confidentialite/", title: "Confidentialité" },
@@ -324,21 +325,21 @@ test("all first-party routes load without same-origin HTTP or console errors", a
       assert.deepEqual(result.failedRequests, [], `${viewport.name} ${route.path} failed requests`);
       assert.deepEqual(result.consoleErrors, [], `${viewport.name} ${route.path} console errors`);
       assert.deepEqual(result.requestOrigins.sort(), [origin, ...(route.sensor ? [sensorOrigin] : []), ...(route.feedback ? [feedbackOrigin] : [])].sort(), `${viewport.name} ${route.path} request origins`);
-      if (route.path === "/") {
+      if (route.path === "/" || route.path === "/catholique/") {
         assert.equal(
           result.layout.scrollWidth,
           result.layout.clientWidth,
-          `${viewport.name} landing must not overflow horizontally`,
+          `${viewport.name} ${route.path} landing must not overflow horizontally`,
         );
-        assert.ok(result.layout.h1Height > 0, `${viewport.name} landing heading must render`);
+        assert.ok(result.layout.h1Height > 0, `${viewport.name} ${route.path} landing heading must render`);
         assert.ok(
           result.layout.primaryActionHeights.every((height) => height >= 44),
-          `${viewport.name} primary actions must retain 44px touch targets`,
+          `${viewport.name} ${route.path} primary actions must retain 44px touch targets`,
         );
         assert.deepEqual(
           result.layout.missingFragments,
           [],
-          `${viewport.name} landing fragment links must resolve`,
+          `${viewport.name} ${route.path} landing fragment links must resolve`,
         );
       }
     }
