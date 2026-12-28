@@ -89,7 +89,7 @@ test("the privacy page says what the feedback button sends and stores", async ()
 
 test("the privacy page covers relatives' messages: voice, retention, deletion", async () => {
   const privacy = await readFile(new URL("../public/confidentialite/index.html", import.meta.url), "utf8");
-  for (const fact of [/message vocal de 30 secondes/, /effacé au bout de 12 mois/, /tous ses messages et tous ses enregistrements disparaissent/, /vous voulez le faire effacer/]) assert.match(privacy, fact);
+  for (const fact of [/message vocal de 30 secondes/, /qu'ils retirent de l'annonce, est effacé au bout de 12 mois/, /tous ses messages et tous ses enregistrements disparaissent/, /vous voulez le faire effacer/]) assert.match(privacy, fact);
 });
 
 test("the breakdown sensor is on the home and error pages, and the privacy page explains it", async () => {
