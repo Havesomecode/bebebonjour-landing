@@ -96,7 +96,7 @@ test("the privacy page covers relatives' messages: voice, retention, deletion", 
 
 test("the privacy page covers the family's own voice: use, retention, deletion", async () => {
   const privacy = await readFile(new URL("../public/confidentialite/index.html", import.meta.url), "utf8");
-  for (const fact of [/Votre voix sert uniquement à cette annonce/, /elle ne sert pas à créer une autre voix/, /Chaque enregistrement est effacé au bout de 12 mois/, /sa narration et tous les enregistrements disparaissent/]) assert.match(privacy, fact);
+  for (const fact of [/Votre voix sert uniquement à cette annonce/, /elle ne sert pas à créer une autre voix/, /Chaque enregistrement est effacé au bout de 12 mois/, /la garde jusqu'à la version suivante/, /sa narration et tous les enregistrements disparaissent/]) assert.match(privacy, fact);
 });
 
 test("the breakdown sensor is on the home and error pages, and the privacy page explains it", async () => {
