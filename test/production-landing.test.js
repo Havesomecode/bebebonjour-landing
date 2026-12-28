@@ -72,7 +72,7 @@ test("the copyright year has a no-JavaScript fallback", () => {
 test("landing uses the warm editorial design system without gradient decoration", () => {
   assert.match(css, /--paper:\s*#[0-9a-f]{6}/i);
   assert.match(css, /--ink:\s*#[0-9a-f]{6}/i);
-  assert.match(html, /<h1[^>]*>Son prénom, révélé à la fin\.<\/h1>/);
+  assert.match(html, /<h1 id="hero-title">Son prénom, <em>révélé à la fin\.<\/em><\/h1>/);
   assert.match(css, /--forest:\s*#2f5443/i);
   assert.match(css, /--clay:\s*#94432f/i);
   for (const [family, file] of [["Newsreader", "newsreader"], ["Newsreader", "newsreader-italic"], ["Instrument Sans", "instrument-sans"]]) {
@@ -115,6 +115,10 @@ test("player follows the narration line by line and resets after playback", asyn
   const number = { textContent: "" };
   const phrase = { textContent: "" };
   const bars = Array.from({ length: 5 }, () => ({ style: {} }));
+  const toggles = () => { const set = new Set(); return { set, toggle: (name, on) => on ? set.add(name) : set.delete(name) }; };
+  const panes = [1, 2, 3, 4, 5, 6].map((n) => ({ dataset: { pane: String(n) }, classList: toggles() }));
+  const body = { classList: toggles() };
+  const lit = () => panes.filter((pane) => !pane.classList.set.has("unlit")).length;
   const listen = {
     querySelector: (selector) => selector === "[data-listen-label]" ? label : icon,
     setAttribute: (_name, value) => { listen.pressed = value; },
@@ -128,15 +132,18 @@ test("player follows the narration line by line and resets after playback", asyn
   };
   const elements = { "[data-listen]": listen, "[data-example-audio]": audio,
     "[data-chapter-label]": chapter, "[data-chapter-number]": number, "[data-chapter-phrase]": phrase };
-  const document = { querySelector: (selector) => elements[selector], querySelectorAll: () => bars };
-  runInNewContext(main.replace('import "./styles.css";', ""), {
-    document, window: { scrollY: 0, addEventListener() {} },
-  });
+  // The panel listens after the player: fire every listener of an event, in order.
+  audio.addEventListener = (event, callback) => { const earlier = handlers[event]; handlers[event] = () => { earlier?.(); callback(); }; };
+  const document = { body, querySelector: (selector) => elements[selector], querySelectorAll: (selector) => selector === "[data-pane]" ? panes : bars };
+  runInNewContext(main, { document, window: { scrollY: 0, addEventListener() {} } });
   await handlers["button:click"]();
   assert.equal(label.textContent, "Pause");
   assert.equal(listen.pressed, "true");
+  assert.equal(lit(), 1, "the first line lays the heart of the rosette only");
   audio.currentTime = 30;
   handlers.timeupdate();
+  assert.equal(lit(), 5, "during the recitation everything is laid but the name");
+  assert.ok(!body.classList.set.has("revealed"));
   assert.equal(chapter.textContent, "Dans le Coran");
   assert.equal(number.textContent, "3 / 5");
   assert.match(phrase.textContent, /Sourate Az-Zumar, 39:53/);
@@ -144,16 +151,47 @@ test("player follows the narration line by line and resets after playback", asyn
   handlers.timeupdate();
   assert.equal(number.textContent, "4 / 5");
   assert.equal(phrase.textContent, "Amal");
+  assert.equal(lit(), 6, "the name is the last piece");
+  assert.ok(body.classList.set.has("revealed"));
   assert.deepEqual(bars.slice(0, 3).map((bar) => bar.style.width), ["100%", "100%", "100%"]);
   assert.equal(bars[4].style.width, "0%");
   audio.currentTime = 93;
   handlers.timeupdate();
   assert.equal(phrase.textContent, "Qu'Allah la bénisse et la garde.");
+  audio.paused = true; // a browser pauses at the end, then fires "ended"
   handlers.ended();
   assert.equal(number.textContent, "1 / 5");
   assert.equal(phrase.textContent, "Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux.");
   assert.equal(label.textContent, "Écouter l’annonce d’Amal");
   assert.deepEqual(bars.map((bar) => bar.style.width), ["0%", "0%", "0%", "0%", "0%"]);
+  assert.equal(lit(), 6, "at rest the panel is whole");
+  assert.ok(!body.classList.set.has("revealed"));
+});
+
+test("the home page says what a Muslim family receives, as the app does it", () => {
+  const text = html.replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ");
+  for (const line of [
+    "Faire-part de naissance à écouter, pour les familles musulmanes",
+    "Une annonce lue à voix haute : la bonne nouvelle, ce que veut dire son prénom, un verset du Coran récité. Puis son prénom et une invocation.",
+    "Un verset du Coran choisi d’après le sens de son prénom",
+    "Le verset récité par un récitant, jamais par la voix de synthèse",
+    "Une invocation avec sa source, puis vos vœux",
+    "Un récitant, Aaqib Azeez. La voix de synthèse ne lit jamais le Coran : elle dit seulement la référence du verset.",
+    "D’un hadith authentique, rapporté par at-Tirmidhî (2060) et Abû Dâwûd (4737).",
+    "Amal est un exemple. Sa page a été créée comme le sera celle de votre bébé.",
+  ]) assert.ok(text.includes(line), line);
+  assert.equal(html.match(/data-chapter-phrase>([^<]*)</)[1], "Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux.", "the player rests on the first line of the announcement");
+  assert.doesNotMatch(text, /Bible|Psaume|\bsaint\b|Crampon|évangile|bénédiction|Seigneur|vitrail/i);
+});
+
+test("the zellige panel has its six steps and the name in both scripts, and keeps moving under reduced motion", async () => {
+  const panel = html.match(/<svg class="zellige-svg"[\s\S]*?<\/svg>/)[0];
+  assert.deepEqual([...new Set([...html.matchAll(/data-pane="(\d)"/g)].map(([, pane]) => pane))].sort(), ["1", "2", "3", "4", "5", "6"]);
+  assert.match(panel, /<g data-pane="6">(?:(?!<\/g>)[\s\S])*>Amal<\/text>(?:(?!<\/g>)[\s\S])*>أمل<\/text>/);
+  assert.match(html, /<body class="zellige">/);
+  const zellige = await readFile(new URL("../src/zellige.css", import.meta.url), "utf8");
+  assert.doesNotMatch(zellige, /prefers-reduced-motion|https?:\/\/(?!www\.w3\.org)/);
+  assert.match(css, /body:not\(\.vitrail\):not\(\.zellige\) \*,/);
 });
 
 test("primary actions remain usable on touch and reduced-motion is explicit", () => {
@@ -178,7 +216,7 @@ test("the feedback button leaves the corner to the player, then stays once its f
     querySelectorAll: () => [player],
     body: { append: (element) => { element.isConnected = true; } },
   };
-  runInNewContext(main.replace('import "./styles.css";', ""), {
+  runInNewContext(main, {
     document,
     window: { scrollY: 0, innerWidth: 390, innerHeight: 664, addEventListener: (event, callback) => { handlers[event] = callback; } },
   });

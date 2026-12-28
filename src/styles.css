@@ -294,12 +294,6 @@ h1 {
   font-size: 0.72rem;
 }
 
-.listen-time {
-  color: var(--ink-soft);
-  font-variant-numeric: tabular-nums;
-  font-weight: 500;
-}
-
 .conditions {
   margin: 1.4rem 0 0;
   color: var(--ink-soft);
@@ -348,19 +342,6 @@ h1 {
   display: block;
   width: 100%;
   height: auto;
-}
-
-.example figcaption {
-  max-width: 330px;
-  color: var(--ink-soft);
-  font-size: 0.82rem;
-  line-height: 1.55;
-  text-align: center;
-}
-
-.example figcaption a {
-  color: var(--forest);
-  font-weight: 700;
 }
 
 .section-shell {
@@ -665,9 +646,9 @@ footer p:last-child {
   font-weight: 600;
 }
 .listen-icon { flex: 0 0 40px; width: 40px; height: 40px; color: var(--ivory); }
-.listen-time { font-size: 0.8125rem; }
-.example-link { display: inline-block; margin-top: 0.8rem; color: var(--forest); font-size: 0.8125rem; font-weight: 600; }
-.example-link:focus-visible { outline: 3px solid var(--forest); outline-offset: 4px; }
+.example-note { margin: 0.6rem 0 0; color: var(--ink-soft); font-size: 0.82rem; line-height: 1.55; }
+/* Inline padding makes the 44px target without opening a gap between the lines. */
+.example-note a { padding: 14px 0; color: var(--forest); font-weight: 700; }
 
 @media (max-width: 860px) {
   .hero,
@@ -748,10 +729,10 @@ footer p:last-child {
     scroll-behavior: auto !important;
   }
 
-  /* /catholique keeps its slow motion (owner decision); only smooth scrolling is off there. */
-  body:not(.vitrail) *,
-  body:not(.vitrail) *::before,
-  body:not(.vitrail) *::after {
+  /* The home page and /catholique keep their slow motion (owner decision); only smooth scrolling is off there. */
+  body:not(.vitrail):not(.zellige) *,
+  body:not(.vitrail):not(.zellige) *::before,
+  body:not(.vitrail):not(.zellige) *::after {
     animation: none !important;
     transition: none !important;
   }

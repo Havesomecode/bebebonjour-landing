@@ -207,9 +207,6 @@ body.vitrail { background: none; }
 .vitrail .chapter-bars [data-chapter-bar] { background: var(--gold); }
 .vitrail .chapter-phrase { min-height: 3.9em; font-size: 1.2rem; }
 .vitrail .listen-icon { background: var(--forest); }
-.example-note { margin: 0.6rem 0 0; color: var(--ink-soft); font-size: 0.82rem; line-height: 1.55; }
-/* Inline padding makes the 44px target without opening a gap between the lines. */
-.example-note a { padding: 14px 0; color: var(--forest); font-weight: 700; }
 .transcript { margin: 1rem 0 0; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.6; }
 /* Read by screen readers and search engines; shown as it is when there is no script to play it. */
 @media (scripting: enabled) {

@@ -1,0 +1,297 @@
+/* Home page: a zellige panel under a horseshoe arch, and the light of a carved screen on the wall.
+   Layout classes come from styles.css. Motion here keeps playing under reduced motion (owner decision). */
+@font-face {
+  font-family: "Amiri";
+  src: url('/fonts/amiri-arabic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f3ecdd;
+  --honey: #c8922c;
+  --gold: #8a5f12;
+  --khatam: polygon(50% 0, 64.64% 14.64%, 85.36% 14.64%, 85.36% 35.36%, 100% 50%, 85.36% 64.64%, 85.36% 85.36%, 64.64% 85.36%, 50% 100%, 35.36% 85.36%, 14.64% 85.36%, 14.64% 64.64%, 0 50%, 14.64% 35.36%, 14.64% 14.64%, 35.36% 14.64%);
+  background: var(--paper) url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAKUlEQVR42mNICDORgmIGHBivPAM1DKAI08QAkrxEEwPoHwaj6WA0HQAAhr3tQRZd8TEAAAAASUVORK5CYII=");
+  image-rendering: pixelated;
+}
+
+/* The wall light sits behind everything, so the body must not paint over it. */
+body.zellige { background: none; }
+
+.zellige .skip-link, .zellige .site-header .wordmark, .zellige .site-header nav > a { display: inline-flex; min-height: 44px; align-items: center; }
+.zellige .site-header nav > a.button { justify-content: center; }
+.zellige :focus-visible { outline: 3px solid var(--forest); outline-offset: 4px; }
+.zellige .site-header { gap: 1rem; background: rgba(243, 236, 221, 0.95); }
+.zellige .wordmark span { margin-right: 0.28em; }
+@media (max-width: 860px) { .zellige .site-header nav > a:not(.button) { display: none; } }
+
+.zellige .eyebrow { display: flex; gap: 0.6rem; letter-spacing: 0.1em; line-height: 1.6; }
+.zellige .eyebrow::before {
+  flex: 0 0 auto;
+  width: 11px;
+  height: 11px;
+  margin-top: 0.22em;
+  background: var(--honey);
+  clip-path: var(--khatam);
+  content: "";
+}
+
+/* Hero: words on the wall, the panel beside them, the voice under the words. */
+.zellige .hero {
+  min-height: calc(100svh - 76px);
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "copy panel" "listen panel";
+  align-content: center;
+  align-items: start;
+  gap: 1.25rem clamp(2.5rem, 7vw, 7rem);
+  max-width: none;
+  padding: 2.75rem clamp(1.25rem, 5vw, 4rem) 2.5rem;
+}
+.zellige .hero-copy { grid-area: copy; align-self: end; max-width: 640px; }
+.zellige .listen-block { grid-area: listen; min-width: 0; max-width: 560px; }
+.zellige h1 { margin-bottom: 1.1rem; font-size: clamp(2.9rem, 5.4vw, 4.5rem); font-weight: 300; line-height: 1.04; }
+.zellige h1 em { display: block; color: var(--forest); font-style: italic; }
+.zellige .hero-intro { margin-bottom: 1.4rem; font-size: 1.02rem; }
+.zellige .conditions { margin-top: 0.9rem; }
+.zellige .sibling-link { top: 0.25rem; right: clamp(1.25rem, 5vw, 4rem); }
+
+/* The panel. */
+.panel {
+  position: relative;
+  grid-area: panel;
+  align-self: center;
+  width: clamp(320px, calc((100svh - 140px) * 440 / 690), 470px);
+  aspect-ratio: 440 / 690;
+  isolation: isolate;
+}
+.zellige-svg { display: block; width: 100%; height: 100%; }
+.panel::before { position: absolute; z-index: -1; inset: 8% 5% 1.5%; box-shadow: 0 22px 34px rgba(60, 48, 20, 0.3); content: ""; }
+.zellige-name { fill: #20251f; font-family: var(--serif); font-size: 38px; font-style: italic; }
+.zellige-name-ar { fill: #2f5443; font-family: "Amiri", serif; font-size: 32px; }
+[data-pane] { transition: opacity 2.4s ease; }
+.zellige-svg .unlit { opacity: 0.1; }
+.zellige-svg .unlit text { opacity: 0; }
+
+/* Light sliding over the glaze, and single cross tiles catching it. */
+.glaze, .sparks, .halo { position: absolute; pointer-events: none; }
+.glaze { inset: 0; overflow: hidden; clip-path: url(#zellige-clip); }
+.glaze i {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 60%;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 246, 214, 0.3) 50%, transparent 80%);
+  animation: glaze 13s ease-in-out infinite;
+  will-change: transform;
+}
+.sparks { inset: 0; }
+.sparks.unlit { opacity: 0; }
+.sparks i {
+  position: absolute;
+  width: 14.09%;
+  aspect-ratio: 1;
+  background: #fff;
+  clip-path: polygon(50% 0, 64.64% 14.64%, 64.64% 35.36%, 85.36% 35.36%, 100% 50%, 85.36% 64.64%, 64.64% 64.64%, 64.64% 85.36%, 50% 100%, 35.36% 85.36%, 35.36% 64.64%, 14.64% 64.64%, 0 50%, 14.64% 35.36%, 35.36% 35.36%, 35.36% 14.64%);
+  opacity: 0;
+  translate: -50% -50%;
+  animation: spark 11s ease-in-out infinite;
+  will-change: opacity;
+}
+.sparks i:nth-child(1) { top: 51.59%; left: 35.91%; }
+.sparks i:nth-child(2) { top: 60.58%; left: 64.09%; animation-delay: -2.3s; }
+.sparks i:nth-child(3) { top: 69.57%; left: 50%; animation-delay: -4.6s; }
+.sparks i:nth-child(4) { top: 51.59%; left: 64.09%; animation-delay: -6.9s; }
+.sparks i:nth-child(5) { top: 69.57%; left: 35.91%; animation-delay: -9.2s; }
+.sparks i:nth-child(6) { top: 60.58%; left: 50%; animation-delay: -5.5s; }
+.halo { position: absolute; pointer-events: none; }
+.glaze { inset: 0; overflow: hidden; clip-path: url(#zellige-clip); }
+.glaze i {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 60%;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 246, 214, 0.3) 50%, transparent 80%);
+  animation: glaze 13s ease-in-out infinite;
+  will-change: transform;
+}
+.sparks { inset: 0; }
+.sparks.unlit { opacity: 0; }
+.sparks i {
+  position: absolute;
+  width: 14.09%;
+  aspect-ratio: 1;
+  background: #fff;
+  clip-path: var(--khatam);
+  opacity: 0;
+  translate: -50% -50%;
+  animation: spark 11s ease-in-out infinite;
+  will-change: opacity;
+}
+.sparks i:nth-child(1) { top: 56.09%; left: 28.86%; }
+.sparks i:nth-child(2) { top: 65.07%; left: 57.05%; animation-delay: -2.3s; }
+.sparks i:nth-child(3) { top: 74.06%; left: 42.95%; animation-delay: -4.6s; }
+.sparks i:nth-child(4) { top: 56.09%; left: 71.14%; animation-delay: -6.9s; }
+.sparks i:nth-child(5) { top: 74.06%; left: 28.86%; animation-delay: -9.2s; }
+.sparks i:nth-child(6) { top: 65.07%; left: 28.86%; animation-delay: -5.5s; }
+.halo {
+  top: 33.6%;
+  left: 50%;
+  width: 54%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 236, 170, 0.55), rgba(255, 220, 130, 0.16) 55%, transparent);
+  translate: -50% -50%;
+  animation: breathe 8s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+.panel::after {
+  position: absolute;
+  inset: 76% 4% -3%;
+  background: radial-gradient(closest-side, rgba(255, 226, 140, 0.34), transparent);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 3s ease;
+}
+.revealed .panel::after { opacity: 1; }
+
+/* Daylight through a carved screen, lying on the wall: stars of light that drift with the hour.
+   Each band comes with a line of the announcement. */
+.wall-light { position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+.cast {
+  position: absolute;
+  top: -6vh;
+  left: -3vw;
+  display: grid;
+  width: 768px;
+  grid-auto-rows: 192px;
+  animation: drift 44s ease-in-out infinite alternate;
+  will-change: transform;
+}
+/* No blur and no mask here: both made every frame of the drift several times slower. Each star carries
+   its own penumbra, and the first and last bands are fainter. */
+.cast i {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' fill='%23fffdf4'%3E%3Cpath d='M48 13L58.3 23.3L72.7 23.3L72.7 37.7L83 48L72.7 58.3L72.7 72.7L58.3 72.7L48 83L37.7 72.7L23.3 72.7L23.3 58.3L13 48L23.3 37.7L23.3 23.3L37.7 23.3Z' fill-opacity='.3'/%3E%3Cpath d='M48 19L56.5 27.5L68.5 27.5L68.5 39.5L77 48L68.5 56.5L68.5 68.5L56.5 68.5L48 77L39.5 68.5L27.5 68.5L27.5 56.5L19 48L27.5 39.5L27.5 27.5L39.5 27.5Z' fill-opacity='.7'/%3E%3Cpath d='M0 0H10L0 10ZM96 0V10L86 0ZM96 96H86L96 86ZM0 96V86L10 96Z' fill-opacity='.7'/%3E%3C/svg%3E");
+  transition-duration: 3s;
+}
+.cast i:first-child, .cast i:last-child { opacity: 0.55; }
+.cast i.unlit { opacity: 0; }
+
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) rotate(11deg) skewX(-18deg); }
+  to { transform: translate3d(8vw, 4vh, 0) rotate(15deg) skewX(-25deg); }
+}
+@keyframes glaze {
+  0% { transform: translateX(-120%) skewX(-14deg); }
+  60%, 100% { transform: translateX(260%) skewX(-14deg); }
+}
+@keyframes spark {
+  0%, 80%, 100% { opacity: 0; }
+  90% { opacity: 0.28; }
+}
+@keyframes breathe {
+  from { opacity: 0.2; transform: scale(0.9); }
+  to { opacity: 0.5; transform: scale(1.08); }
+}
+
+/* Voice. */
+.zellige .player-card {
+  margin-top: 0;
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  background: rgba(255, 253, 248, 0.94);
+  box-shadow: 0 18px 40px -28px rgba(35, 67, 56, 0.55);
+}
+.zellige .chapter-bars [data-chapter-bar] { background: var(--honey); }
+.zellige .chapter-phrase { min-height: 3.9em; font-family: "Newsreader", "Amiri", Georgia, serif; font-size: 1.2rem; }
+.zellige .listen-icon { background: var(--forest); }
+
+/* Below the fold. */
+.zellige .offer-copy > p:last-of-type { max-width: 600px; margin-top: 2rem; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.7; }
+.zellige .offer .example { justify-items: start; margin-top: 3rem; }
+.zellige .offer-card {
+  position: relative;
+  margin-top: 28px;
+  padding-top: 3.4rem;
+  border: 1px solid var(--honey);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: 0 0 0 7px rgba(255, 253, 248, 0.75), 0 0 0 8px var(--rule);
+}
+/* A khatam set in the top edge of the card, and one over the closing words. */
+.zellige .offer-card::before, .zellige .closing::before {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  width: 56px;
+  height: 56px;
+  background: var(--forest);
+  clip-path: var(--khatam);
+  content: "";
+  translate: -50%;
+}
+.zellige .offer-card::after {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  background: #e0ad45;
+  clip-path: var(--khatam);
+  content: "";
+  rotate: 22.5deg;
+  translate: -50%;
+}
+.zellige .price-line { flex-direction: column; align-items: center; gap: 0; text-align: center; }
+.zellige .offer-free, .zellige .offer-note { text-align: center; }
+.zellige .offer-card li::before { width: 9px; height: 9px; margin-top: 0.4em; background: var(--honey); clip-path: var(--khatam); content: ""; }
+
+.zellige .steps li { align-items: start; }
+.zellige .steps > li > span {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  background: var(--forest);
+  clip-path: var(--khatam);
+  color: var(--ivory);
+}
+
+.zellige .closing {
+  position: relative;
+  border: 0;
+  background: #234338 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='62' height='62'%3E%3Cpath d='M31 0L40.1 9.1L40.1 21.9L52.9 21.9L62 31L52.9 40.1L40.1 40.1L40.1 52.9L31 62L21.9 52.9L21.9 40.1L9.1 40.1L0 31L9.1 21.9L21.9 21.9L21.9 9.1Z' fill='%23284b3e' stroke='%23234338' stroke-width='2'/%3E%3C/svg%3E") center / 62px;
+  color: var(--ivory);
+}
+.zellige .closing::before { position: static; display: block; margin: 0 auto 1.5rem; background: #e0ad45; translate: none; }
+.zellige .closing .button { border-color: var(--ivory); background: var(--ivory); color: var(--forest-deep); }
+.zellige .closing :focus-visible { outline-color: var(--ivory); }
+
+.zellige footer a { display: inline-block; padding: 14px 0; }
+.zellige footer .wordmark { padding: 0; }
+
+@media (max-width: 860px) {
+  .zellige .hero {
+    min-height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "panel" "listen";
+    gap: 1rem;
+    padding-top: 3.5rem;
+  }
+  .zellige .listen-block { width: 100%; justify-self: center; }
+  .panel { justify-self: center; width: min(100%, 440px, max(260px, calc((100svh - 345px) * 440 / 690))); }
+  .zellige .chapter-phrase { min-height: 5.2em; }
+  .cast { left: -40vw; }
+  .zellige .offer .example { justify-items: center; }
+}
+
+@media (max-width: 620px) {
+  .zellige h1 { font-size: clamp(2.6rem, 12vw, 3.4rem); }
+  .zellige .player-card { padding: 1rem; }
+  .zellige .chapter-heading { margin-top: 0.8rem; }
+  .zellige .chapter-phrase { min-height: 6.5em; margin: 0.5rem 0; font-size: 1.1rem; }
+}

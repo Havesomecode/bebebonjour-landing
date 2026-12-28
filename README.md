@@ -12,6 +12,11 @@ synthetic verification clients kept outside the public entrypoint.
   premières familles, puis 10 € » with « En échange, dites-nous ce qui vous a
   manqué »; no struck-through price. No seat counter. Order flow shown to visitors:
   describe → we read the request → we create it (offered) → the announcement arrives.
+- `/` is the Muslim family's page (`src/zellige.css`): a zellige panel that is laid piece by piece as
+  Amal's announcement plays (`lightByLine` in `src/shared.js`, shared with `/catholique`). The drawing
+  sits in `index.html` between the `<!-- zellige -->` marks and is written by `node scripts/zellige.mjs`:
+  edit the script, not the SVG. Its motion keeps playing under reduced motion (owner decision). The wall
+  light has no CSS blur or mask: both made every frame several times slower.
 - `/catholique/index.html` (served at `/catholique`) is the Catholic variant of the home page
   (copy: `bebebonjour-app/docs/annonce-catholique.md`); its player reads the lines from the page
   and takes their `phraseStarts` from `src/catholique.js`. Its order buttons carry

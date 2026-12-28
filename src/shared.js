@@ -140,3 +140,18 @@ export function player(chapters) {
     render(false);
   });
 }
+
+// Each line of the narration lights one more [data-pane] of the picture, outwards from its heart;
+// the sixth line is the name. At rest the picture is whole.
+export function lightByLine(phraseStarts) {
+  const audio = document.querySelector("[data-example-audio]");
+  if (!audio) return;
+  const panes = document.querySelectorAll("[data-pane]");
+  function light() {
+    const resting = audio.paused && audio.currentTime === 0;
+    const line = resting ? phraseStarts.length : phraseStarts.filter((start) => start <= audio.currentTime).length;
+    panes.forEach((pane) => pane.classList.toggle("unlit", Number(pane.dataset.pane) > line));
+    document.body.classList.toggle("revealed", !resting && line >= 6);
+  }
+  for (const event of ["play", "pause", "timeupdate", "ended"]) audio.addEventListener(event, light);
+}

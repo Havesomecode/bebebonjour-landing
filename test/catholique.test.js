@@ -134,6 +134,6 @@ test("its motion keeps playing under reduced motion; smooth scrolling does not",
   assert.doesNotMatch(css, /prefers-reduced-motion/);
   const reduced = base.slice(base.indexOf("prefers-reduced-motion")).replace(/\/\*[\s\S]*?\*\//g, "");
   assert.match(reduced, /scroll-behavior:\s*auto\s*!important/);
-  assert.doesNotMatch(reduced.replaceAll("body:not(.vitrail) *", ""), /\*[^{}]*\{[^}]*(animation|transition):\s*none/);
+  assert.doesNotMatch(reduced.replaceAll("body:not(.vitrail):not(.zellige) *", ""), /\*[^{}]*\{[^}]*(animation|transition):\s*none/);
   assert.match(html, /<body class="vitrail">/);
 });
