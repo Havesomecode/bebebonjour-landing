@@ -84,6 +84,18 @@ test("public CSP permits first-party resources, the feedback service and the bre
   });
 });
 
+test("the order privacy notice explains religious choices and announcement access", async () => {
+  const privacy = await readFile(new URL("../public/confidentialite/index.html", import.meta.url), "utf8");
+  const order = privacy.split("<h2>Commande</h2>")[1].split("<h2>")[0];
+  for (const fact of [/annonce catholique ou musulmane/, /ne vous demandons pas votre religion/, /laisser deviner vos convictions/, /enregistré avec votre commande/, /Toute personne qui a le lien de l'annonce peut la lire et l'écouter, contenu religieux compris/, /faire supprimer en écrivant à contact@bebebonjour.com avec le prénom de l'enfant/]) assert.match(order, fact);
+});
+
+test("the order privacy notice identifies information sent to OpenAI by announcement type", async () => {
+  const privacy = await readFile(new URL("../public/confidentialite/index.html", import.meta.url), "utf8");
+  const order = privacy.split("<h2>Commande</h2>")[1].split("<h2>")[0];
+  for (const fact of [/OpenAI/, /Pour une annonce musulmane[^.]*prénom de l'enfant[^.]*prénom en arabe[^.]*signification du prénom[^.]*verset[^.]*invocation[^.]*pourquoi vous avez choisi ce prénom/, /Pour une annonce catholique[^.]*prénom de l'enfant[^.]*sexe[^.]*signification du prénom[^.]*pourquoi vous avez choisi ce prénom/, /courriel[^.]*prénoms des parents[^.]*date de naissance[^.]*ne sont pas transmis à OpenAI/]) assert.match(order, fact);
+});
+
 test("the privacy page says what the feedback button sends and stores", async () => {
   const privacy = await readFile(new URL("../public/confidentialite/index.html", import.meta.url), "utf8");
   for (const fact of [/l'adresse de la page/, /votre courriel et une capture de la page/, /empreinte de votre adresse IP/, /Votre navigateur retient/]) assert.match(privacy, fact);
