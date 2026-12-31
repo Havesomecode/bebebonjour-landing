@@ -55,7 +55,8 @@ body.zellige { background: none; }
 .zellige h1 em { display: block; color: var(--forest); font-style: italic; }
 .zellige .hero-intro { margin-bottom: 1.4rem; font-size: 1.02rem; }
 .zellige .conditions { margin-top: 0.9rem; }
-.zellige .sibling-link { top: 0.25rem; right: clamp(1.25rem, 5vw, 4rem); }
+.sibling-links { position: absolute; top: 0.25rem; right: clamp(1.25rem, 5vw, 4rem); display: flex; gap: 1.25rem; }
+.zellige .sibling-links .sibling-link { position: static; }
 
 /* The panel. */
 .panel {

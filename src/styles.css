@@ -729,10 +729,10 @@ footer p:last-child {
     scroll-behavior: auto !important;
   }
 
-  /* The home page and /catholique keep their slow motion (owner decision); only smooth scrolling is off there. */
-  body:not(.vitrail):not(.zellige) *,
-  body:not(.vitrail):not(.zellige) *::before,
-  body:not(.vitrail):not(.zellige) *::after {
+  /* The home page, /catholique and /neutre keep their slow motion (owner decision); only smooth scrolling is off there. */
+  body:not(.vitrail):not(.zellige):not(.mobile) *,
+  body:not(.vitrail):not(.zellige):not(.mobile) *::before,
+  body:not(.vitrail):not(.zellige):not(.mobile) *::after {
     animation: none !important;
     transition: none !important;
   }

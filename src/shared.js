@@ -142,8 +142,8 @@ export function player(chapters) {
 }
 
 // Each line of the narration lights one more [data-pane] of the picture, outwards from its heart;
-// the sixth line is the name. At rest the picture is whole.
-export function lightByLine(phraseStarts) {
+// `nameLine` is the line that says the name (the sixth by default). At rest the picture is whole.
+export function lightByLine(phraseStarts, nameLine = 6) {
   const audio = document.querySelector("[data-example-audio]");
   if (!audio) return;
   const panes = document.querySelectorAll("[data-pane]");
@@ -151,7 +151,7 @@ export function lightByLine(phraseStarts) {
     const resting = audio.paused && audio.currentTime === 0;
     const line = resting ? phraseStarts.length : phraseStarts.filter((start) => start <= audio.currentTime).length;
     panes.forEach((pane) => pane.classList.toggle("unlit", Number(pane.dataset.pane) > line));
-    document.body.classList.toggle("revealed", !resting && line >= 6);
+    document.body.classList.toggle("revealed", !resting && line >= nameLine);
   }
   for (const event of ["play", "pause", "timeupdate", "ended"]) audio.addEventListener(event, light);
 }

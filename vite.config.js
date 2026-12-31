@@ -11,6 +11,7 @@ export default defineConfig({
         index: resolve(__dirname, "index.html"),
         demo: resolve(__dirname, "demo.html"),
         catholique: resolve(__dirname, "catholique/index.html"),
+        neutre: resolve(__dirname, "neutre/index.html"),
       },
     },
   },

@@ -21,6 +21,13 @@ synthetic verification clients kept outside the public entrypoint.
   (copy: `bebebonjour-app/docs/annonce-catholique.md`); its player reads the lines from the page
   and takes their `phraseStarts` from `src/catholique.js`. Its order buttons carry
   `?annonce=catholique`, those of the home and name pages `?annonce=musulmane`.
+- `/neutre/index.html` (served at `/neutre`) is the version without any religious reference, in French
+  only. It names and links no other version; the home page links to it. A paper cot mobile gains a piece
+  per line of Camille's announcement, the name on the fourth. The drawing sits between the
+  `<!-- mobile -->` marks and is written by `node scripts/mobile.mjs`. Never draw a star, moon, cross,
+  bird, fish or arch there. `public/exemple/camille/recit-fr.mp3` is the app's `grave` voice; its line
+  starts are in `src/neutre.js`. There is no example page for Camille. Its order buttons carry
+  `?annonce=neutre`, which the app must know (`tradition=neutral`) before this page goes online.
 - All four public CTAs use `/delivery`. Vercel proxies `/delivery/*` and `/announcements/*` to the owned
   Railway intake at `https://api-production-c9013a1c.up.railway.app`, so the form, order
   links and announcements stay on `bebebonjour.com`. Those pages send their own

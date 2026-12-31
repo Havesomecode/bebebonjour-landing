@@ -11,6 +11,7 @@ Offert aux 50 premières familles, puis 10 €, payés une fois.
 - [Accueil](https://www.bebebonjour.com/) : présentation du faire-part.
 - [Commander](https://www.bebebonjour.com/delivery) : décrire votre annonce.
 - [Annonce catholique](https://www.bebebonjour.com/catholique) : Une annonce de naissance lue à voix haute : le sens de son prénom, un verset de la Bible, son saint patron, une bénédiction. Puis son prénom.
+- [Annonce neutre](https://www.bebebonjour.com/neutre) : Une annonce de naissance lue à voix haute, avec vos souhaits pour votre enfant et son prénom révélé à la fin.
 - [Exemple d’Amal](https://www.bebebonjour.com/exemple/amal/) : exemple fictif d’une page.
 - [Sens des prénoms](https://www.bebebonjour.com/prenoms/) : chercher un prénom et lire son sens.
 - [Guides](https://www.bebebonjour.com/guides/) : textes en français et en arabe à copier autour d’une naissance.

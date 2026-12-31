@@ -1,0 +1,242 @@
+/* /neutre: a paper cot mobile in front of a softly lit nursery wall.
+   Layout classes come from styles.css. Motion here keeps playing under reduced motion (owner decision). */
+:root {
+  --paper: #f6e9dd;
+  --card: #fffaf3;
+  --ivory: #fffaf3;
+  --white-wash: #fffaf3;
+  --sage: #ecd8c8;
+  --ink: #33233b;
+  --muted: #5a4860;
+  --ink-soft: #5a4860;
+  --forest: #5a2f57;
+  --forest-deep: #44213f;
+  --clay: #97391f;
+  --coral: #d9694a;
+  --ochre: #e2aa3d;
+  --teal: #3f8a86;
+  --blue: #9dbfcb;
+  --line: #8a7068;
+  --rule: #e4cdbb;
+  background: var(--paper) url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAJ0lEQVR42mP48ODit5d3IYgYNgOcRSRiIN5sCJt0G0b9MOoHKvkBALiGuL/RRVlUAAAAAElFTkSuQmCC");
+  image-rendering: pixelated;
+}
+
+/* The wall light sits behind everything, so the body must not paint over it. */
+body.mobile { background: none; }
+
+.mobile .skip-link, .mobile .site-header .wordmark, .mobile .site-header nav > a { display: inline-flex; min-height: 44px; align-items: center; }
+.mobile .site-header nav > a.button { justify-content: center; }
+.mobile :focus-visible { outline: 3px solid var(--forest); outline-offset: 4px; }
+/* Opaque: the cord hangs behind it. */
+.mobile .site-header { gap: 1rem; background: var(--paper); }
+.mobile .wordmark span { margin-right: 0.28em; color: var(--forest); }
+@media (max-width: 620px) { .mobile .site-header nav > a:not(.button) { display: none; } }
+.mobile .button { border-radius: 999px; padding-inline: 1.5rem; }
+.mobile .button-small { padding-inline: 1.15rem; }
+
+.mobile .eyebrow { display: flex; gap: 0.6rem; letter-spacing: 0.1em; line-height: 1.6; }
+.mobile .eyebrow::before { flex: 0 0 auto; width: 9px; height: 9px; margin-top: 0.3em; border-radius: 50%; background: var(--coral); content: ""; }
+
+/* Hero: words on the wall, the mobile beside them, the voice under the words. */
+.mobile .hero {
+  min-height: calc(100svh - 76px);
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "copy art" "listen art";
+  align-content: center;
+  align-items: start;
+  gap: 1rem clamp(2.5rem, 7vw, 7rem);
+  padding: 1.5rem clamp(1.25rem, 5vw, 4rem);
+  /* The turning layers are full-size boxes: their corners must not widen a narrow phone. */
+  overflow-x: clip;
+}
+.mobile .hero-copy { grid-area: copy; align-self: end; max-width: 640px; }
+.mobile .listen-block { grid-area: listen; min-width: 0; max-width: 560px; }
+.mobile h1 { margin-bottom: 0.8rem; font-size: clamp(2.9rem, 5vw, 4.25rem); font-weight: 300; line-height: 1.04; }
+.mobile h1 em { display: block; color: var(--forest); font-style: italic; }
+.mobile .hero-intro { margin-bottom: 1.1rem; font-size: 1.02rem; }
+.mobile .conditions { margin-top: 0.7rem; }
+
+.example-head { margin: 0.5rem 0 0.6rem; }
+.example-head h2 { margin: 0; font-size: 1.3rem; font-weight: 500; }
+.example-head p { margin: 0.1rem 0 0; color: var(--ink-soft); font-size: 0.82rem; line-height: 1.5; }
+
+/* The mobile: full-size layers stacked in one box, each turned around its knot. */
+.mobile-art {
+  position: relative;
+  grid-area: art;
+  align-self: center;
+  width: clamp(320px, calc((100svh - 120px) * 440 / 690), 470px);
+  aspect-ratio: 440 / 690;
+  isolation: isolate;
+}
+.sway, .mobile-art svg { position: absolute; inset: 0; }
+.mobile-art svg { width: 100%; height: 100%; overflow: visible; }
+.sway {
+  --a: 1.8deg;
+  --t: 9s;
+  animation: sway calc(var(--t) / 2) ease-in-out infinite alternate;
+  will-change: transform;
+}
+.sway-arm { --a: 0.6deg; --t: 13s; }
+.sway-sun { --a: 1.5deg; --t: 10.6s; animation-delay: -2s; }
+.sway-twig { --a: 1.9deg; --t: 7.4s; animation-delay: -1s; }
+.sway-cloud { --a: 1.3deg; --t: 12.2s; animation-delay: -5s; }
+.sway-balloon { --a: 1.7deg; --t: 11.4s; animation-delay: -8s; }
+.sway-boat { --a: 2deg; --t: 8.2s; animation-delay: -3s; }
+.sway-tag { --a: 1deg; --t: 9.8s; animation-delay: -4s; }
+.sway-kick { animation: none; }
+.revealed .sway-kick { animation: kick 3.6s ease-in-out 1; }
+.sway-confetti { animation: float 11s ease-in-out infinite alternate; }
+.mobile-name { fill: var(--ink); font-family: var(--serif); font-size: 64px; font-style: italic; }
+[data-pane] { transition: opacity 2.4s ease; }
+.mobile-art .unlit { opacity: 0.1; }
+.mobile-art .unlit .mobile-name { opacity: 0; }
+/* A warm glow comes up behind the name. */
+.mobile-art::before {
+  position: absolute;
+  z-index: -1;
+  inset: 68% -8% -4%;
+  background: radial-gradient(closest-side, rgba(255, 246, 219, 0.95), rgba(255, 224, 160, 0.4) 55%, transparent);
+  content: "";
+  opacity: 0;
+  transition: opacity 3s ease;
+}
+.revealed .mobile-art::before { opacity: 1; }
+
+/* The mobile's own soft coloured shadows on the wall. Alphas stay low: text must keep AA over any of it. */
+.wall-light { position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+.cast {
+  position: absolute;
+  top: 2vh;
+  left: 2vw;
+  width: min(760px, 108vw);
+  height: 104vh;
+  animation: drift 42s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.cast i { position: absolute; border-radius: 50%; }
+.cast .cast-sun { inset: 4% 8% 12%; background: radial-gradient(closest-side, rgba(255, 252, 244, 0.85), rgba(255, 250, 240, 0.45) 60%, transparent); }
+.cast i[data-pane] {
+  background: rgba(var(--c), var(--a));
+  box-shadow: 0 0 20px 8px rgba(var(--c), var(--a));
+  transition-duration: 3s;
+}
+.cast i.unlit { opacity: 0; }
+/* The sun, the cloud, the leaf, the tag and a last bead: no ring here, a lone ellipse on the wall reads as a halo. */
+.cast i[data-pane="1"] { --c: 226, 170, 61; --a: 0.14; top: 10%; left: 56%; width: 24%; aspect-ratio: 1; }
+.cast i[data-pane="2"] { --c: 111, 154, 171; --a: 0.14; top: 43%; left: 14%; width: 30%; height: 10%; border-radius: 999px; }
+.cast i[data-pane="2"]::before { position: absolute; top: -55%; left: 24%; width: 46%; aspect-ratio: 1; border-radius: 50%; background: inherit; content: ""; }
+.cast i[data-pane="3"] { --c: 63, 138, 134; --a: 0.12; top: 62%; left: 66%; width: 22%; height: 8%; border-radius: 100% 0; }
+.cast i[data-pane="4"] { --c: 217, 105, 74; --a: 0.11; top: 73%; left: 18%; width: 44%; height: 13%; border-radius: 30px; }
+.cast i[data-pane="5"] { --c: 90, 47, 87; --a: 0.08; top: 25%; left: 8%; width: 46px; height: 46px; }
+
+@keyframes sway {
+  from { transform: rotate(calc(var(--a) * -1)); }
+  to { transform: rotate(var(--a)); }
+}
+@keyframes kick {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(2.6deg); }
+  52% { transform: rotate(-1.7deg); }
+  76% { transform: rotate(0.8deg); }
+}
+@keyframes float {
+  from { transform: translate3d(0, -5px, 0); }
+  to { transform: translate3d(0, 7px, 0); }
+}
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) rotate(-3deg); }
+  to { transform: translate3d(7vw, 3vh, 0) rotate(3deg); }
+}
+
+/* Voice. */
+.mobile .player-card {
+  margin-top: 0;
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  background: rgba(255, 250, 243, 0.94);
+  box-shadow: 0 18px 40px -28px rgba(90, 47, 87, 0.55);
+}
+.mobile .chapter-bars [data-chapter-bar] { background: var(--coral); }
+.mobile .chapter-heading { margin-top: 0.8rem; }
+.mobile .chapter-phrase { min-height: 3.9em; margin: 0.5rem 0; font-size: 1.2rem; }
+.mobile .listen-icon { background: var(--forest); }
+.transcript { margin: 1rem 0 0; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.6; }
+/* Read by screen readers and search engines; shown as it is when there is no script to play it. */
+@media (scripting: enabled) {
+  .transcript { position: absolute; width: 1px; height: 1px; overflow: hidden; margin: 0; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* Below the fold: cut paper hung from a thread. */
+.mobile .offer, .mobile .questions, .mobile .interest { border-top-color: var(--rule); }
+.mobile .offer-card {
+  position: relative;
+  margin-top: 56px;
+  padding-top: 3rem;
+  border-radius: 24px;
+  box-shadow: 6px 9px 0 rgba(141, 74, 56, 0.1), -7px 7px 0 -1px var(--blue), 0 0 0 1px var(--rule);
+}
+/* The thread and its knot. */
+.mobile .offer-card::before { position: absolute; bottom: calc(100% - 20px); left: 50%; width: 1.5px; height: 76px; background: #7d6070; content: ""; }
+.mobile .offer-card::after, .mobile .closing::before {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, var(--ochre) 50%, #bd8426 50%);
+  content: "";
+}
+.mobile .offer-card::after { position: absolute; top: 11px; left: calc(50% - 8px); }
+.mobile .price-line { flex-direction: column; align-items: center; gap: 0; text-align: center; }
+.mobile .offer-free, .mobile .offer-note { text-align: center; }
+.mobile .offer-card li::before { width: 9px; height: 9px; margin-top: 0.42em; border-radius: 50%; background: linear-gradient(90deg, var(--coral) 50%, #b94f37 50%); content: ""; }
+.mobile .offer-card li:nth-child(even)::before { background: linear-gradient(90deg, var(--teal) 50%, #2c6a68 50%); }
+
+.mobile .steps li { align-items: start; }
+.mobile .steps > li > span {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 4px 6px 0 var(--ochre);
+  color: var(--ink);
+  rotate: -3deg;
+}
+.mobile .steps > li:nth-child(2) > span { box-shadow: 4px 6px 0 var(--blue); rotate: 2deg; }
+.mobile .steps > li:nth-child(3) > span { box-shadow: 4px 6px 0 var(--coral); rotate: -2deg; }
+
+.mobile .closing {
+  border: 0;
+  background: #5a2f57 url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAJklEQVR42mNItUyK0g+HIGLYDHAWkYiBeLMhbNJtGPXDqB+o5AcAooPkAVPt15MAAAAASUVORK5CYII=");
+  color: #fffaf3;
+}
+.mobile .closing::before { display: block; width: 26px; height: 26px; margin: 0 auto 1.5rem; }
+.mobile .closing .button { border-color: #fffaf3; background: #fffaf3; color: #33233b; }
+.mobile .closing :focus-visible { outline-color: #fffaf3; }
+
+.mobile footer a { display: inline-flex; min-height: 44px; align-items: center; }
+.mobile .interest-note a { display: inline; min-height: 0; }
+
+@media (max-width: 860px) {
+  .mobile .hero {
+    min-height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "art" "listen";
+    gap: 1rem;
+    padding-top: 2rem;
+  }
+  .mobile .listen-block { width: 100%; justify-self: center; }
+  .mobile-art { justify-self: center; width: min(100%, 440px, max(300px, calc((100svh - 345px) * 440 / 690))); }
+  /* The cord stops at the picture: above it are the words. */
+  .sway-arm > svg { overflow: hidden; }
+  .mobile .chapter-phrase { min-height: 5.2em; }
+  .cast { left: -10vw; }
+}
+
+@media (max-width: 620px) {
+  .mobile h1 { font-size: clamp(2.6rem, 12vw, 3.4rem); }
+  .mobile .player-card { padding: 1rem; }
+  .mobile .chapter-phrase { min-height: 6.5em; font-size: 1.1rem; }
+}

@@ -191,7 +191,7 @@ test("the zellige panel has its six steps and the name in both scripts, and keep
   assert.match(html, /<body class="zellige">/);
   const zellige = await readFile(new URL("../src/zellige.css", import.meta.url), "utf8");
   assert.doesNotMatch(zellige, /prefers-reduced-motion|https?:\/\/(?!www\.w3\.org)/);
-  assert.match(css, /body:not\(\.vitrail\):not\(\.zellige\) \*,/);
+  assert.match(css, /body:not\(\.vitrail\):not\(\.zellige\):not\(\.mobile\) \*,/);
 });
 
 test("primary actions remain usable on touch and reduced-motion is explicit", () => {
