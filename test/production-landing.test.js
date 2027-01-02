@@ -150,7 +150,7 @@ test("player follows the narration line by line and resets after playback", asyn
   audio.currentTime = 63.5;
   handlers.timeupdate();
   assert.equal(number.textContent, "4 / 5");
-  assert.equal(phrase.textContent, "Amal");
+  assert.equal(phrase.textContent, "Nous l'avons appelée Amal.");
   assert.equal(lit(), 6, "the name is the last piece");
   assert.ok(body.classList.set.has("revealed"));
   assert.deepEqual(bars.slice(0, 3).map((bar) => bar.style.width), ["100%", "100%", "100%"]);

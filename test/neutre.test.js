@@ -54,12 +54,11 @@ test("the copy is on the page as written", () => {
   assert.doesNotMatch(text, /placeholder|provisoire|synthèse de test|\btest\b|démo/i);
 });
 
-test("the player reads the five lines of Camille's recording", async () => {
+test("the player reads the four lines of Camille's recording", async () => {
   assert.deepEqual(transcript, [
     ["La bonne nouvelle", "Avec beaucoup de joie, Claire et Antoine vous annoncent la naissance de leur enfant."],
     ["Les souhaits", "Ils lui souhaitent de grandir entouré d'amour, de rire souvent et de trouver sa place dans le monde."],
-    ["Son prénom", "Son prénom est…"],
-    ["Son prénom", "Camille."],
+    ["Son prénom", "Nous l'avons appelée Camille."],
     ["Bienvenue", "Bienvenue parmi nous, Camille."],
   ]);
   assert.equal(plain(html.match(/data-chapter-phrase>([^<]*)</)[1]), transcript[0][1]);
@@ -72,7 +71,7 @@ test("the player reads the five lines of Camille's recording", async () => {
   assert.ok((await stat(new URL("../public/exemple/camille/partage.jpg", import.meta.url))).size < 200_000);
 });
 
-test("the mobile gains a piece per line, the name on the fourth, and is whole at rest", () => {
+test("the mobile gains a piece per line, the name on the third, and is whole at rest", () => {
   assert.deepEqual([...new Set([...html.matchAll(/data-pane="(\d)"/g)].map(([, n]) => n))].sort(), ["1", "2", "3", "4", "5"]);
   assert.match(html, /<svg[^>]*data-pane="4"(?:(?!<\/svg>)[\s\S])*class="mobile-name"[^>]*>Camille</);
   const handlers = {};
@@ -93,12 +92,12 @@ test("the mobile gains a piece per line, the name on the fourth, and is whole at
     return panes.filter((pane) => !pane.classList.set.has("unlit")).length;
   };
   assert.equal(at(0), 1);
-  assert.equal(at(phraseStarts[2]), 3);
-  assert.equal(at(phraseStarts[3] - 0.1), 3);
+  assert.equal(at(phraseStarts[1]), 2);
+  assert.equal(at(phraseStarts[2] - 0.1), 2);
   assert.ok(!page.set.has("revealed"));
-  assert.equal(at(phraseStarts[3]), 4);
+  assert.equal(at(phraseStarts[2]), 4);
   assert.ok(page.set.has("revealed"));
-  assert.equal(at(phraseStarts[4]), 5);
+  assert.equal(at(phraseStarts[3]), 5);
   assert.equal(at(phraseStarts[1], true), 2);
   assert.equal(at(0, true), 5);
   assert.ok(!page.set.has("revealed"));

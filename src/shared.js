@@ -150,7 +150,9 @@ export function lightByLine(phraseStarts, nameLine = 6) {
   function light() {
     const resting = audio.paused && audio.currentTime === 0;
     const line = resting ? phraseStarts.length : phraseStarts.filter((start) => start <= audio.currentTime).length;
-    panes.forEach((pane) => pane.classList.toggle("unlit", Number(pane.dataset.pane) > line));
+    // The name sentence lights two pieces: the one before the name and the name itself.
+    const lit = line >= nameLine ? line + 1 : line;
+    panes.forEach((pane) => pane.classList.toggle("unlit", Number(pane.dataset.pane) > lit));
     document.body.classList.toggle("revealed", !resting && line >= nameLine);
   }
   for (const event of ["play", "pause", "timeupdate", "ended"]) audio.addEventListener(event, light);

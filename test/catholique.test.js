@@ -60,7 +60,7 @@ test("the example is the documented announcement of Gabriel", () => {
     "Son prénom veut dire « Dieu est ma force ».",
     "Pour l'accueillir, cette parole du livre des Psaumes :",
     "« Dieu est notre refuge et notre force ; un secours que l’on rencontre toujours dans la détresse. » Psaume 46, 2",
-    "Il s'appelle…", "Gabriel",
+    "Nous l'avons appelé Gabriel.",
     "Son saint patron est saint Gabriel, l'archange. On fêtera Gabriel le 29 septembre.",
     "Pour vous qui écoutez, cette bénédiction de saint Paul :",
     "« Que le Dieu de l’espérance vous remplisse de toute joie et de toute paix dans la foi, afin que, par la vertu de l’Esprit-Saint, vous abondiez en espérance ! » Romains 15, 13",
@@ -99,9 +99,9 @@ test("the window lights line by line, the name last, and is whole at rest", () =
   };
   assert.equal(at(0), 1);
   assert.equal(at(phraseStarts[2]), 3);
-  assert.equal(at(phraseStarts[5] - 0.1), 5);
+  assert.equal(at(phraseStarts[4] - 0.1), 4);
   assert.ok(!page.set.has("revealed"));
-  assert.equal(at(phraseStarts[5]), 6);
+  assert.equal(at(phraseStarts[4]), 6);
   assert.ok(page.set.has("revealed"));
   assert.equal(at(phraseStarts.at(-1), true), 6);
   assert.equal(at(0, true), 6);
