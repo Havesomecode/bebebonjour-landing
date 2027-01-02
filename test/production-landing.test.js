@@ -147,7 +147,7 @@ test("player follows the narration line by line and resets after playback", asyn
   assert.equal(chapter.textContent, "Dans le Coran");
   assert.equal(number.textContent, "3 / 5");
   assert.match(phrase.textContent, /Sourate Az-Zumar, 39:53/);
-  audio.currentTime = 67;
+  audio.currentTime = 63.5;
   handlers.timeupdate();
   assert.equal(number.textContent, "4 / 5");
   assert.equal(phrase.textContent, "Amal");

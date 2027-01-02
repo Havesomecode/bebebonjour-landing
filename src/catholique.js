@@ -4,7 +4,7 @@ import { lightByLine, player } from "./shared.js";
 
 // Second at which each line of the transcript in catholique/index.html starts in
 // /exemple/gabriel/recit-fr.mp3 (the generator's phraseStarts, same order).
-const phraseStarts = [0, 8.592, 13.656, 18.048, 25.032, 26.712, 28.896, 35.232, 39, 47.4, 56.616];
+const phraseStarts = [0, 8.688, 12.312, 15.912, 22.488, 23.904, 25.68, 32.256, 35.52, 43.728, 51.84];
 
 const chapters = [];
 document.querySelectorAll("[data-transcript] li").forEach((line, i) => {
